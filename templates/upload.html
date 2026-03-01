@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg border-0 rounded-4 mt-5">
+            <div class="card-body p-5">
+                <h2 class="text-center text-success mb-4 fw-bold"><i class="fas fa-leaf me-2"></i>Analyze Your Crop</h2>
+                <p class="text-center text-muted mb-4">Take a photo or upload an image to detect diseases instantly.</p>
+                
+                <!-- Toggle Mode -->
+                <div class="d-flex justify-content-center mb-4">
+                    <div class="btn-group" role="group" aria-label="Upload Mode">
+                        <input type="radio" class="btn-check" name="btnradio" id="btnUpload" autocomplete="off" checked onclick="toggleMode('upload')">
+                        <label class="btn btn-outline-success" for="btnUpload"><i class="fas fa-upload"></i> Upload</label>
+                      
+                        <input type="radio" class="btn-check" name="btnradio" id="btnCamera" autocomplete="off" onclick="toggleMode('camera')">
+                        <label class="btn btn-outline-success" for="btnCamera"><i class="fas fa-camera"></i> Camera</label>
+                    </div>
+                </div>
+
+                <form method="post" enctype="multipart/form-data" id="analysisForm">
+                    {% csrf_token %}
+                    
+                    <!-- Upload Section -->
+                    <div id="uploadSection" class="mb-4">
+                        <label for="{{ form.image.id_for_label }}" class="form-label fw-bold">Select Image File</label>
+                        {{ form.image }}
+                        {% if form.image.errors %}
+                            <div class="text-danger small mt-1">
+                                {{ form.image.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Camera Section -->
+                    <div id="cameraSection" class="mb-4 text-center" style="display: none;">
+                        <div class="position-relative bg-dark rounded overflow-hidden mb-3 mx-auto" style="width: 100%; max-width: 400px; aspect-ratio: 4/3;">
+                            <video id="video" autoplay playsinline style="width: 100%; height: 100%; object-fit: cover;"></video>
+                            <canvas id="canvas" style="display: none;"></canvas>
+                        </div>
+                        <div class="btn-group mb-2">
+                             <button type="button" class="btn btn-primary btn-sm" onclick="startCamera()"><i class="fas fa-power-off"></i> Start</button>
+                             <button type="button" class="btn btn-danger btn-sm" onclick="stopCamera()"><i class="fas fa-stop"></i> Stop</button>
+                        </div>
+                        <br>
+                        <button type="button" class="btn btn-success rounded-circle p-3 shadow-lg" onclick="takeSnapshot()">
+                            <i class="fas fa-camera fa-2x"></i>
+                        </button>
+                        <div id="captureStatus" class="mt-2 text-success fw-bold"></div>
+                        <!-- Hidden input to store captured image data -->
+                        <input type="hidden" name="camera_image" id="cameraInput">
+                    </div>
+                    
+                    <!-- Hidden Lat/Lon fields -->
+                    {{ form.latitude }}
+                    {{ form.longitude }}
+
+                    <div class="mb-3 text-center" id="locationStatus">
+                        <small class="text-muted"><i class="fas fa-map-marker-alt"></i> Waiting for location...</small>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success btn-lg rounded-pill shadow-sm">
+                            <i class="fas fa-search me-2"></i> Analyze Plant
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer bg-light text-center py-3 rounded-bottom-4">
+                 <small class="text-muted"><i class="fas fa-lock me-1"></i> Your data is processed securely.</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- Location Logic ---
+    function showPosition(position) {
+        const latField = document.getElementById("id_latitude");
+        const lonField = document.getElementById("id_longitude");
+        
+        if (latField) latField.value = position.coords.latitude;
+        if (lonField) lonField.value = position.coords.longitude;
+        
+        document.getElementById("locationStatus").innerHTML = '<small class="text-success"><i class="fas fa-check-circle"></i> Location tagged: ' + position.coords.latitude.toFixed(4) + ', ' + position.coords.longitude.toFixed(4) + '</small>';
+    }
+
+    function showError(error) {
+        let msg = "Location access denied.";
+        document.getElementById("locationStatus").innerHTML = '<small class="text-warning"><i class="fas fa-exclamation-circle"></i> ' + msg + '</small>';
+    }
+
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition, showError);
+    } else {
+        document.getElementById("locationStatus").innerHTML = "Geolocation is not supported by this browser.";
+    }
+
+    // --- Camera Logic ---
+    let videoStream;
+
+    function toggleMode(mode) {
+        const uploadSection = document.getElementById('uploadSection');
+        const cameraSection = document.getElementById('cameraSection');
+        const fileInput = document.querySelector('input[type="file"]');
+        const cameraInput = document.getElementById('cameraInput');
+        const captureStatus = document.getElementById('captureStatus');
+        
+        // Find the actual file input element (Django renders it with id_image usually)
+        const imageField = document.getElementById('id_image');
+
+        if (mode === 'camera') {
+            uploadSection.style.display = 'none';
+            cameraSection.style.display = 'block';
+            if(fileInput) fileInput.value = ''; 
+            // Disable required attribute dynamically
+            if(imageField) imageField.required = false; 
+        } else {
+            uploadSection.style.display = 'block';
+            cameraSection.style.display = 'none';
+            stopCamera();
+            if(cameraInput) cameraInput.value = ''; 
+            if(captureStatus) captureStatus.innerHTML = '';
+             // Enable required attribute dynamically
+            if(imageField) imageField.required = true;
+        }
+    }
+
+    // Initialize logic
+    document.addEventListener("DOMContentLoaded", function() {
+        const imageField = document.getElementById('id_image');
+        if(imageField) imageField.required = true;
+    });
+
+    async function startCamera() {
+        const video = document.getElementById('video');
+        try {
+            videoStream = await navigator.mediaDevices.getUserMedia({ 
+                video: { facingMode: { ideal: "environment" } } 
+            });
+            video.srcObject = videoStream;
+        } catch (err) {
+            console.error("Error accessing camera: ", err);
+            alert("Could not access camera. Please ensure permissions are granted.");
+        }
+    }
+
+    function stopCamera() {
+        const video = document.getElementById('video');
+        if (videoStream) {
+            videoStream.getTracks().forEach(track => track.stop());
+            video.srcObject = null;
+        }
+    }
+
+    function takeSnapshot() {
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const cameraInput = document.getElementById('cameraInput');
+        const captureStatus = document.getElementById('captureStatus');
+
+        if (!video.srcObject) {
+            alert("Please start the camera first.");
+            return;
+        }
+        
+        const context = canvas.getContext('2d');
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        
+        // Convert canvas to Data URL (Base64)
+        const dataURL = canvas.toDataURL('image/jpeg', 0.85);
+        cameraInput.value = dataURL;
+        
+        captureStatus.innerHTML = '<i class="fas fa-check"></i> Image Captured!';
+        
+        // Visual feedback
+        video.pause();
+        setTimeout(() => video.play(), 500);
+    }
+</script>
+
+<style>
+    /* Custom styling for file input if needed in future */
+    input[type=file] {
+        display: block;
+        width: 100%;
+        padding: .375rem .75rem;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.5;
+        color: #212529;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 1px solid #ced4da;
+        appearance: none;
+        border-radius: .375rem;
+        transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+    }
+</style>
+{% endblock %}

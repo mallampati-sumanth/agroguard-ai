@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card shadow-lg border-0 rounded-4 mt-4">
+            <div class="card-header bg-success text-white text-center py-3 rounded-top-4">
+                <h2 class="mb-0"><i class="fas fa-leaf me-2"></i>Analysis Result</h2>
+            </div>
+            <div class="card-body p-4">
+                {% if error %}
+                <div class="alert alert-danger" role="alert">
+                    <i class="fas fa-exclamation-triangle me-2"></i> An error occurred: {{ error }}
+                </div>
+                {% endif %}
+
+                <div class="row">
+                    <div class="col-md-5 text-center mb-4 mb-md-0">
+                        <img src="{{ record.image.url }}" class="img-fluid rounded-4 shadow-sm mb-3" style="max-height: 400px; object-fit: cover;" alt="Analyzed Leaf">
+                        
+                        <div class="card bg-light border-0">
+                            <div class="card-body">
+                                <h4 class="text-success fw-bold">{{ record.disease_name }}</h4>
+                                <div class="progress my-2" style="height: 25px;">
+                                    <div class="progress-bar bg-success" role="progressbar" style="width: {{ record.confidence_score }}%;" aria-valuenow="{{ record.confidence_score }}" aria-valuemin="0" aria-valuemax="100">{{ record.confidence_score }}% Confidence</div>
+                                </div>
+                                <span class="badge bg-{% if record.severity == 'severe' %}danger{% elif record.severity == 'moderate' %}warning{% else %}success{% endif %} fs-6 mt-2">
+                                    Severity: {{ record.severity|title }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-7">
+                        <ul class="nav nav-pills mb-3 nav-fill" id="pills-tab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="pills-diagnosis-tab" data-bs-toggle="pill" data-bs-target="#pills-diagnosis" type="button" role="tab">Diagnosis</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="pills-treatment-tab" data-bs-toggle="pill" data-bs-target="#pills-treatment" type="button" role="tab">Treatment</button>
+                            </li>
+                        </ul>
+                        
+                        <div class="tab-content" id="pills-tabContent">
+                            <div class="tab-pane fade show active" id="pills-diagnosis" role="tabpanel">
+                                <div class="card border-success mb-3">
+                                    <div class="card-header bg-transparent border-success text-success fw-bold">Symptoms Observed</div>
+                                    <div class="card-body text-success">
+                                        <ul class="list-group list-group-flush">
+                                            {% for symptom in record.symptoms %}
+                                            <li class="list-group-item bg-transparent"><i class="fas fa-check-circle text-success me-2"></i>{{ symptom }}</li>
+                                            {% empty %}
+                                            <li class="list-group-item bg-transparent">No specific symptoms detected.</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                {% if record.possible_causes %}
+                                <div class="card border-warning">
+                                    <div class="card-header bg-transparent border-warning text-warning fw-bold">Possible Causes</div>
+                                    <div class="card-body">
+                                        <ul>
+                                            {% for cause in record.possible_causes %}
+                                            <li>{{ cause }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="tab-pane fade" id="pills-treatment" role="tabpanel">
+                                <div class="card border-info">
+                                    <div class="card-header bg-transparent border-info text-info fw-bold">Recommended Actions</div>
+                                    <div class="card-body">
+                                         <ul class="list-group list-group-flush">
+                                            {% for item in record.treatment %}
+                                            <li class="list-group-item"><i class="fas fa-notes-medical text-info me-2"></i>{{ item }}</li>
+                                            {% empty %}
+                                            <li class="list-group-item">No specific treatment recommendations.</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="{% url 'upload_image' %}" class="btn btn-outline-success btn-lg px-4 rounded-pill me-2">Analyze Another</a>
+                    {% if not user.is_authenticated %}
+                    <a href="{% url 'register' %}" class="btn btn-success btn-lg px-4 rounded-pill">Create Account to Save History</a>
+                    {% else %}
+                    <a href="{% url 'history_page' %}" class="btn btn-success btn-lg px-4 rounded-pill">View History</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

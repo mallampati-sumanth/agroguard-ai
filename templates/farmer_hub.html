@@ -1,0 +1,233 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12 text-center">
+        <h1 class="display-5 text-success fw-bold"><i class="fas fa-tractor me-2"></i>Farmer's Hub</h1>
+        <p class="lead text-muted">Essential tools and resources for modern agriculture.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Weather Forecast -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 rounded-4">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <i class="fas fa-cloud-sun fa-3x mb-2" id="weatherIcon"></i>
+                <h5 class="mb-0" id="weatherLocation">Loading Weather...</h5>
+            </div>
+            <div class="card-body text-center">
+                <h2 class="fw-bold" id="weatherTemp">--°C</h2>
+                <p class="text-muted" id="weatherDesc">Fetching data...</p>
+                <div class="d-flex justify-content-between px-4 mt-4">
+                    <div class="text-center">
+                        <i class="fas fa-wind text-primary"></i><br>
+                        <small id="weatherWind">-- km/h</small>
+                    </div>
+                    <div class="text-center">
+                        <i class="fas fa-tint text-info"></i><br>
+                        <small id="weatherHum">--% Hum</small>
+                    </div>
+                    <div class="text-center">
+                        <i class="fas fa-eye text-secondary"></i><br>
+                        <small id="weatherVis">-- km Vis</small>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-light text-center">
+                <small class="text-muted">Live Data via OpenWeather</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Market Prices -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 rounded-4">
+            <div class="card-header bg-success text-white text-center py-3">
+                <i class="fas fa-chart-line fa-3x mb-2"></i>
+                <h5 class="mb-0">Market Prices (Mandi)</h5>
+            </div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush text-start">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Wheat (1 Quintal)
+                        <span class="badge bg-success rounded-pill">₹2,125 <i class="fas fa-arrow-up"></i></span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Rice (Basmati)
+                        <span class="badge bg-success rounded-pill">₹3,800 <i class="fas fa-arrow-up"></i></span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Cotton
+                        <span class="badge bg-danger rounded-pill">₹6,200 <i class="fas fa-arrow-down"></i></span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Potato (Agra)
+                        <span class="badge bg-secondary rounded-pill">₹850 <i class="fas fa-minus"></i></span>
+                    </li>
+                </ul>
+            </div>
+            <div class="card-footer bg-light text-center">
+                <a href="#" class="btn btn-sm btn-outline-success">View All Commodities</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Expert Helpline -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 rounded-4">
+            <div class="card-header bg-warning text-dark text-center py-3">
+                <i class="fas fa-headset fa-3x mb-2"></i>
+                <h5 class="mb-0">Kisan Helpline</h5>
+            </div>
+            <div class="card-body text-center">
+                <p class="card-text">Direct access to agriculture experts for immediate assistance.</p>
+                <div class="d-grid gap-2">
+                    <a href="tel:1800-180-1551" class="btn btn-outline-dark btn-lg">
+                        <i class="fas fa-phone-alt me-2"></i> 1800-180-1551
+                    </a>
+                    <a href="#" class="btn btn-outline-success btn-lg">
+                        <i class="fab fa-whatsapp me-2"></i> Chat with Expert
+                    </a>
+                </div>
+                <hr>
+                <h6 class="fw-bold">Government Schemes</h6>
+                <ul class="list-unstyled small text-start ps-3">
+                    <li><i class="fas fa-check text-success me-2"></i> PM-KISAN Samman Nidhi</li>
+                    <li><i class="fas fa-check text-success me-2"></i> Soil Health Card Scheme</li>
+                    <li><i class="fas fa-check text-success me-2"></i> Pradhan Mantri Fasal Bima Yojana</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Crop Calendar -->
+    <div class="col-12">
+        <div class="card shadow-sm border-0 rounded-4">
+             <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="fas fa-calendar-alt me-2"></i> Seasonal Crop Calendar (Rabi Season)</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Crop</th>
+                                <th>Sowing Period</th>
+                                <th>Harvest Period</th>
+                                <th>Key Actions Now</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Wheat</td>
+                                <td>Oct - Dec</td>
+                                <td>Mar - May</td>
+                                <td>Monitor for Rust disease, ensure timely irrigation.</td>
+                            </tr>
+                            <tr>
+                                <td>Mustard</td>
+                                <td>Sep - Oct</td>
+                                <td>Feb - Mar</td>
+                                <td>Check for Aphids, apply necessary bio-pesticides.</td>
+                            </tr>
+                            <tr>
+                                <td>Chickpea</td>
+                                <td>Oct - Nov</td>
+                                <td>Feb - Apr</td>
+                                <td>Watch out for Pod Borer infestation.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        if (navigator.geolocation) {
+             navigator.geolocation.getCurrentPosition(success, error, options);
+        } else {
+             document.getElementById("weatherLocation").innerText = "Geolocation not supported";
+        }
+    });
+
+    const apiKey = "915fe6b57346dce424081746416c5a97"; // API Key from user
+    const options = {
+        enableHighAccuracy: true,
+        timeout: 5000,
+        maximumAge: 0,
+    };
+
+    function success(position) {
+         fetchWeather(position);
+    }
+    
+    function error(err) {
+        console.warn(`ERROR(${err.code}): ${err.message}`);
+        // Fallback or message
+        document.getElementById("weatherLocation").innerText = "Location Denied";
+    }
+
+    navigator.geolocation.getCurrentPosition(success, error, options);
+
+    function fetchWeather(position) {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        // Use https explicitely 
+        const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`;
+
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                // If the response code is 200, valid data
+                if(data.cod === 200) {
+                    // Update UI elements
+                    document.getElementById("weatherLocation").innerText = data.name + ", " + data.sys.country;
+                    document.getElementById("weatherTemp").innerText = Math.round(data.main.temp) + "°C";
+                    const desc = data.weather[0].description;
+                    document.getElementById("weatherDesc").innerText = desc.charAt(0).toUpperCase() + desc.slice(1);
+                    
+                    // Wind (m/s -> km/h)
+                    const windKmh = (data.wind.speed * 3.6).toFixed(1);
+                     // Update innerHTML carefully to replace placeholders
+                    const windEl = document.querySelector("#weatherWind").parentElement; // Get parent div of small tag
+                    windEl.innerHTML = `<i class="fas fa-wind text-primary"></i><br><small>${windKmh} km/h</small>`;
+                    
+                    // Humidity
+                    const humEl = document.querySelector("#weatherHum").parentElement;
+                    humEl.innerHTML = `<i class="fas fa-tint text-info"></i><br><small>${data.main.humidity}% Hum</small>`;
+                    
+                    // Visibility (m -> km)
+                    const visKm = (data.visibility / 1000).toFixed(1);
+                    const visEl = document.querySelector("#weatherVis").parentElement;
+                    visEl.innerHTML = `<i class="fas fa-eye text-secondary"></i><br><small>${visKm} km Vis</small>`;
+
+                    // Update Icon with OpenWeather icon
+                    const iconCode = data.weather[0].icon;
+                    const iconUrl = `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
+                    const iconElement = document.getElementById("weatherIcon");
+                    
+                    if(iconElement) {
+                        // Create image element replacement
+                         const img = document.createElement("img");
+                         img.src = iconUrl;
+                         img.alt = "Weather Icon";
+                         img.style.width = "80px";
+                         img.id = "weatherIcon"; // Keep ID for potential future use
+                         iconElement.parentNode.replaceChild(img, iconElement);
+                    }
+                } else {
+                    document.getElementById("weatherLocation").innerText = "Weather Unavailable";
+                }
+            })
+            .catch(error => {
+                console.error("Error fetching weather:", error);
+                document.getElementById("weatherLocation").innerText = "Connection Error";
+            });
+    }
+</script>
+{% endblock %}

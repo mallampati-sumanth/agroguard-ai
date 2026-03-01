@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review 2 Report - AgroGuard AI</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Open+Sans:wght@400;600&display=swap');
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #525659;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .page {
+            background-color: white;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 20mm;
+            margin: 10mm auto;
+            border: 1px solid #d3d3d3;
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        /* Print Styles */
+        @media print {
+            body { 
+                background: none; 
+                margin: 0; 
+                padding: 0; 
+            }
+            .page { 
+                margin: 0; 
+                border: none; 
+                border-radius: 0; 
+                width: 100%;
+                box-shadow: none;
+                page-break-after: always;
+            }
+        }
+
+        h1, h2, h3 {
+            font-family: 'Times New Roman', Times, serif;
+            color: #2c3e50;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 28pt;
+            margin-bottom: 5px;
+            color: #1a5276; /* Professional Navy */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 14pt;
+            color: #7f8c8d;
+            margin-top: 0;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #e67e22; /* Accent Color */
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .center-wrapper { text-align: center; }
+
+        .header-info {
+            background-color: #f8f9fa;
+            border-left: 5px solid #1a5276;
+            padding: 15px;
+            margin-bottom: 40px;
+            font-size: 12pt;
+        }
+
+        h2 {
+            font-size: 16pt;
+            border-bottom: 1px solid #bdc3c7;
+            padding-bottom: 8px;
+            margin-top: 25px;
+            color: #2980b9;
+        }
+
+        p, li {
+            font-size: 12pt;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* Diagram Box Styles */
+        .workflow-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px dashed #bdc3c7;
+        }
+        
+        .process-box {
+            background: #fff;
+            border: 2px solid #34495e;
+            border-radius: 8px;
+            padding: 15px;
+            width: 28%;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .process-box strong {
+            display: block;
+            color: #c0392b;
+            margin-bottom: 5px;
+        }
+
+        .arrow {
+            font-size: 24px;
+            color: #7f8c8d;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        th {
+            background-color: #2c3e50;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: normal;
+        }
+        
+        td {
+            border: 1px solid #ecf0f1;
+            padding: 10px;
+            color: #2c3e50;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .total-row {
+            background-color: #e8f6f3 !important;
+            font-weight: bold;
+            border-top: 2px solid #1a5276;
+        }
+
+        .input-box {
+            background: #fff;
+            border: 1px solid #ccc;
+            height: 25px;
+            width: 60px;
+            display: inline-block;
+        }
+
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 11pt;
+            color: #95a5a6;
+            border-top: 1px solid #ecf0f1;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <!-- Header -->
+    <div class="center-wrapper">
+        <h1>AgroGuard AI</h1>
+        <div class="subtitle">AI-Based Crop Disease Detection & Smart Monitoring System</div>
+    </div>
+    
+    <div class="header-info">
+        <p><strong>Report Type:</strong> Project Review 2 Documentation</p>
+        <p><strong>Submitted To:</strong> Mr. S. Ravi Teja, Assistant Professor, EEE Department, KLU</p>
+        <p><strong>Date:</strong> February 14, 2026</p>
+    </div>
+
+    <!-- 1. Problem Understanding -->
+    <div class="section">
+        <h2>1. Problem Understanding & Objective</h2>
+        <p><strong>Problem Statement:</strong> Early detection of crop diseases is a major challenge for farmers, especially in large farmlands. Manual inspection is time-consuming and prone to errors, leading to late detection and severe yield loss. An AI-based system that can detect plant diseases from leaf images in real time can help farmers take immediate corrective actions.</p>
+        <p><strong>Objective:</strong> To develop a scalable AI-driven system that uses smartphone cameras or IoT Edge sensors (like ESP32/Raspberry Pi) to identify diseases instantly and alert farmers, bridging the gap between field observation and expert diagnosis.</p>
+    </div>
+
+    <!-- 2. Technical Solution -->
+    <div class="section">
+        <h2>2. Technical Architecture & Methodology</h2>
+        <p>
+            AgroGuard AI implements a robust <strong>Edge-Cloud Hybrid Architecture</strong>. We utilize a Deep Learning model trained on a curated dataset of over <strong>15,000+ plant leaf images</strong>. The system is designed to support both high-end cloud processing and lightweight edge deployment.
+        </p>
+
+        <p><strong>Technologies Deployed:</strong></p>
+        <ul>
+            <li><strong>Hardware/Input:</strong> Smartphone Cameras & IoT Edge Devices (ESP32-CAM) for real-time field monitoring.</li>
+            <li><strong>Core AI:</strong> Deep Learning (CNNs) for image classification, trained on Cloud datasets.</li>
+            <li><strong>Platform:</strong> Django-based Web/Mobile Application for real-time alerts and management.</li>
+            <li><strong>Sensors:</strong> GPS Integration (Geolocation) and connectivity with environmental sensors.</li>
+        </ul>
+        
+        <div class="workflow-container">
+            <div class="process-box">
+                <strong>ACQUISITION</strong>
+                <span style="font-size: 0.9em;">IoT Sensors / Camera</span><br>
+                <span style="color: #7f8c8d; font-size: 0.8em;">(Image + GPS Data)</span>
+            </div>
+            <div class="arrow">&#10132;</div>
+            <div class="process-box">
+                <strong>PROCESSING</strong>
+                <span style="font-size: 0.9em;">AI Inference Engine</span><br>
+                <span style="color: #7f8c8d; font-size: 0.8em;">(Feature Extraction)</span>
+            </div>
+            <div class="arrow">&#10132;</div>
+            <div class="process-box">
+                <strong>ACTION</strong>
+                <span style="font-size: 0.9em;">Farmer Dashboard</span><br>
+                <span style="color: #7f8c8d; font-size: 0.8em;">(Diagnosis + Map)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Innovation -->
+    <div class="section">
+        <h2>3. Innovation & Sensor Integration</h2>
+        <p>
+            Unlike traditional offline apps, our solution integrates real-time environmental context.
+            <ul>
+                <li><strong>Visual Sensors:</strong> Supports input from standard cameras and simulated IoT webcams for edge capability.</li>
+                <li><strong>Geospatial Mapping:</strong> Utilizing HTML5 Geolocation to tag every diagnosis, creating a "Heat Map" of disease spread across large farmlands.</li>
+                <li><strong>Live Context:</strong> Integration with OpenWeather API to provide humidity and temperature correlation for disease prediction.</li>
+            </ul>
+        </p>
+    </div>
+
+    <!-- 4. Implementation Status -->
+    <div class="section">
+        <h2>4. Current Implementation Status</h2>
+        <p>
+            We have achieved a <strong>Production-Ready</strong> milestone for Review 2:
+        </p>
+        <ul>
+            <li><strong>Secure Portal:</strong> Fully functional Django web application with authentication.</li>
+            <li><strong>AI Core:</strong> Integrated and tested model delivering accurate disease classification.</li>
+            <li><strong>Farmer's Hub:</strong> A dedicated suite of tools including Market Prices and Weather Forecasting.</li>
+            <li><strong>Multi-Lingual UI:</strong> Accessibility features for regional farmers (5 Indian Languages).</li>
+        </ul>
+    </div>
+
+    <br>
+    
+    <!-- 5. Evaluation -->
+    <div class="section">
+        <h2>5. Evaluation Metrics</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 70%;">Review Criteria</th>
+                    <th style="width: 15%; text-align: center;">Max Marks</th>
+                    <th style="width: 15%; text-align: center;">Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Problem Understanding & Objective Definition</td>
+                    <td style="text-align: center;">10</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Technical Knowledge & Conceptual Understanding</td>
+                    <td style="text-align: center;">15</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Design & Methodology</td>
+                    <td style="text-align: center;">15</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Implementation & Execution</td>
+                    <td style="text-align: center;">20</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Innovation & Creativity</td>
+                    <td style="text-align: center;">10</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Testing, Analysis & Results</td>
+                    <td style="text-align: center;">15</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Presentation & Viva / Demonstration</td>
+                    <td style="text-align: center;">15</td>
+                    <td></td>
+                </tr>
+                <tr class="total-row">
+                    <td>TOTAL SCORE</td>
+                    <td style="text-align: center;">100</td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer">
+        <h3>Project Team</h3>
+        <p style="font-size: 1.1em; color: #2c3e50;"><strong>MALLAMPATI SUMANTH</strong> <span style="font-weight: normal; font-size: 0.9em; color: #555;">(HTE-ECE) - Lead Developer</span></p>
+        <p style="font-size: 1.1em; color: #2c3e50;"><strong>SUSANT LANKA</strong> <span style="font-weight: normal; font-size: 0.9em; color: #555;">(HTR-ECE) - IoT Integration</span></p>
+        <p style="font-size: 1.1em; color: #2c3e50;"><strong>ADABALA NIRUP SAI RAM NAIDU</strong> <span style="font-weight: normal; font-size: 0.9em; color: #555;">(HTE-ECE) - Testing & Documentation</span></p>
+        <p style="font-size: 1.1em; color: #2c3e50;"><strong>SANKU RAJESH</strong> <span style="font-weight: normal; font-size: 0.9em; color: #555;">(HTE-ECE) - Frontend Design</span></p>
+        <br>
+        <small>Generated by AgroGuard AI Team | Review 2 Submission 2026</small>
+    </div>
+</div>
+
+</body>
+</html>

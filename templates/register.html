@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg border-0 rounded-4 mt-5">
+            <div class="card-body p-5">
+                <h2 class="text-center text-success mb-4 fw-bold">Create Account</h2>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        {{ form.as_p }}
+                    </div>
+                    
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-success btn-lg rounded-pill shadow-sm">Register</button>
+                    </div>
+                </form>
+                
+                 <div class="text-center mt-3">
+                    <p class="text-muted">Already have an account? <a href="{% url 'login' %}" class="text-success fw-bold">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

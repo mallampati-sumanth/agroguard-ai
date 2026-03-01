@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-lg border-0 rounded-4 mt-5">
+            <div class="card-body p-5">
+                <h2 class="text-center text-primary mb-4 fw-bold">Login</h2>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <!-- Render form manually or loop for better bootstrap styling if needed, but as_p is okay for now with CSS tweaks -->
+                    <div class="mb-3">
+                         {{ form.as_p }}
+                    </div>
+                    
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm">Sign In</button>
+                    </div>
+                </form>
+                
+                <div class="text-center mt-3">
+                    <p class="text-muted">Don't have an account? <a href="{% url 'register' %}" class="text-primary fw-bold">Register</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#b71c1c">
+    <title>KLU One | Faculty Cabin Finder</title>
+    
+    <!-- Google Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Material Design 3 Color System (Red/White Theme) */
+            --md-sys-color-primary: #b71c1c;
+            --md-sys-color-on-primary: #ffffff;
+            --md-sys-color-primary-container: #ffdad6;
+            --md-sys-color-on-primary-container: #410002;
+            
+            --md-sys-color-secondary: #775656;
+            --md-sys-color-on-secondary: #ffffff;
+            --md-sys-color-secondary-container: #ffdad9;
+            --md-sys-color-on-secondary-container: #2c1516;
+            
+            --md-sys-color-background: #fffbff;
+            --md-sys-color-on-background: #201a1a;
+            --md-sys-color-surface: #fffbff;
+            --md-sys-color-on-surface: #201a1a;
+            --md-sys-color-surface-variant: #f4dddd;
+            --md-sys-color-on-surface-variant: #524343;
+            
+            --md-sys-color-outline: #857373;
+            --md-sys-color-outline-variant: #d7c1c1;
+            
+            --md-shadow-key: 0 0 0 1px rgba(0,0,0,0.05);
+            --md-shadow-1: 0 2px 6px rgba(0,0,0,0.15);
+            --md-shadow-2: 0 4px 12px rgba(0,0,0,0.15);
+            
+            --md-font-family: 'Google Sans', 'Roboto', sans-serif;
+            --md-border-radius-L: 28px;
+            --md-border-radius-M: 16px;
+            --md-border-radius-S: 12px;
+        }
+
+        .dark-theme {
+            --md-sys-color-primary: #ffb4ab;
+            --md-sys-color-on-primary: #690005;
+            --md-sys-color-primary-container: #93000a;
+            --md-sys-color-on-primary-container: #ffdad6;
+            
+            --md-sys-color-background: #201a1a;
+            --md-sys-color-on-background: #ece0df;
+            --md-sys-color-surface: #201a1a;
+            --md-sys-color-on-surface: #ece0df;
+            --md-sys-color-surface-variant: #524343;
+            --md-sys-color-on-surface-variant: #d7c1c1;
+
+            --md-sys-color-outline: #9f8c8c;
+            --md-sys-color-outline-variant: #524343;
+            --md-sys-color-secondary-container: #5d3f3f; 
+            --md-sys-color-on-secondary-container: #ffdad9;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--md-font-family);
+            background-color: var(--md-sys-color-background);
+            color: var(--md-sys-color-on-background);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; /* App feel */
+        }
+
+        /* App Bar */
+        .top-app-bar {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            background-color: var(--md-sys-color-surface);
+            z-index: 100;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+            border-radius: 50%; /* Circle */
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .app-title {
+            font-family: 'Google Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 500;
+            margin: 0;
+            color: var(--md-sys-color-on-surface);
+        }
+
+        .app-subtitle {
+             font-size: 12px;
+             color: var(--md-sys-color-on-surface-variant);
+             margin: 0;
+        }
+
+        /* Access Buttons */
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--md-sys-color-on-surface-variant);
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: grid;
+            place-items: center;
+        }
+        .icon-btn:hover { background-color: rgba(0,0,0,0.05); }
+
+        /* Main Scrollable Area */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 16px 100px 16px; /* Bottom padding for nav */
+            scroll-behavior: smooth;
+        }
+
+        /* Cards */
+        .md-card {
+            background-color: var(--md-sys-color-surface);
+            border-radius: var(--md-border-radius-M);
+            padding: 16px;
+            margin-bottom: 12px;
+            color: var(--md-sys-color-on-surface);
+            box-shadow: var(--md-shadow-key), var(--md-shadow-1);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+            border: 1px solid var(--md-sys-color-outline-variant);
+        }
+
+        .md-card.result-card {
+            background-color: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+            border: none;
+            cursor: default;
+        }
+        
+        /* Result Layout */
+        .result-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+        
+        .result-name { font-size: 16px; font-weight: 600; }
+        .result-badge { 
+            font-size: 11px; 
+            padding: 2px 8px; 
+            border-radius: 4px;
+            background-color: rgba(0,0,0,0.1); 
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .result-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .result-item-label { font-size: 11px; opacity: 0.7; }
+        .result-item-val { font-size: 14px; font-weight: 500; }
+        .result-item-val.highlight { font-weight: 700; font-size: 16px; color: var(--md-sys-color-primary); }
+
+        /* Chips */
+        .chip-group {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 8px 0;
+            scrollbar-width: none;
+            margin-bottom: 12px;
+        }
+        .chip-group::-webkit-scrollbar { display: none; }
+
+        .chip {
+            height: 32px;
+            border-radius: 8px;
+            background-color: var(--md-sys-color-surface-variant);
+            color: var(--md-sys-color-on-surface-variant);
+            padding: 0 12px;
+            display: inline-flex;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: 0.2s;
+            user-select: none;
+        }
+        
+        .chip.active {
+            background-color: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+            border-color: var(--md-sys-color-primary);
+        }
+
+        /* Inputs */
+        .md-input-container {
+            background-color: var(--md-sys-color-surface-variant);
+            border-radius: 28px; /* Rounded pill shape */
+            padding: 4px 16px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+            height: 56px;
+            transition: 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .md-input-container:focus-within {
+            background-color: var(--md-sys-color-surface);
+            border-color: var(--md-sys-color-primary);
+            box-shadow: 0 0 0 2px var(--md-sys-color-primary-container);
+        }
+
+        .md-input {
+            border: none;
+            background: transparent;
+            flex: 1;
+            height: 100%;
+            font-size: 16px;
+            color: var(--md-sys-color-on-surface);
+            margin-left: 8px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        /* Navigation Bar */
+        .nav-bar {
+            background-color: var(--md-sys-color-surface);
+            border-top: 1px solid var(--md-sys-color-outline-variant);
+            height: 80px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            padding-bottom: 10px; /* Safe area */
+            z-index: 200;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--md-sys-color-on-surface-variant);
+            text-decoration: none;
+            cursor: pointer;
+            width: 64px;
+            padding-top: 12px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .nav-icon {
+            width: 64px;
+            height: 32px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            transition: 0.2s;
+        }
+
+        .nav-item.active .nav-icon {
+            background-color: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+        }
+        
+        .nav-item.active {
+            color: var(--md-sys-color-on-surface);
+            font-weight: 600;
+        }
+
+        .nav-label { font-size: 12px; }
+
+        /* Typography */
+        .headline-medium { font-size: 28px; line-height: 36px; font-weight: 400; color: var(--md-sys-color-on-surface); margin: 0; }
+        .body-medium { font-size: 14px; line-height: 20px; letter-spacing: 0.25px; margin-top: 4px; }
+        
+        /* Helpers */
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.3s cubic-bezier(0.0, 0.0, 0.2, 1) forwards; }
+        .no-results { text-align: center; color: var(--md-sys-color-outline); padding: 24px; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <header class="top-app-bar">
+        <div class="logo-section">
+            <div class="logo-icon">K</div>
+            <div>
+                <h1 class="app-title">KLU Locator</h1>
+                <p class="app-subtitle">Faculty Cabin Finder</p>
+            </div>
+            
+        </div>
+        <button class="icon-btn" id="themeToggle">
+            <span class="material-icons-round">dark_mode</span>
+        </button>
+    </header>
+
+    <main class="main-content" id="mainContainer">
+        <!-- View: HOD Search -->
+        <div id="view-hod" class="view-section fade-in">
+            <div style="margin: 24px 0 16px 0;">
+                <h2 class="headline-medium">Find an HOD</h2>
+                <p class="body-medium" style="color: var(--md-sys-color-on-surface-variant)">Locate Head of Departments instantly.</p>
+            </div>
+
+            <div class="md-input-container">
+                <span class="material-icons-round" style="color: var(--md-sys-color-primary)">search</span>
+                <input type="text" class="md-input" id="hodSearchInput" placeholder="Search HOD name or Dept..." autocomplete="off">
+            </div>
+
+            <!-- Recent HOD Searches -->
+            <div id="recentHodSection" style="margin-bottom: 24px;">
+                <p class="body-medium" style="font-weight: 600; margin-bottom: 8px;">Recent</p>
+                <div class="chip-group" id="hodChips">
+                    <span style="font-size: 12px; color: var(--md-sys-color-outline);">No recent searches</span>
+                </div>
+            </div>
+
+            <div id="hodResults"></div>
+        </div>
+
+        <!-- View: Faculty Search -->
+        <div id="view-faculty" class="view-section hidden">
+            <div style="margin: 24px 0 16px 0;">
+                <h2 class="headline-medium">Find Faculty</h2>
+                <p class="body-medium" style="color: var(--md-sys-color-on-surface-variant)">Search by department then name.</p>
+            </div>
+
+            <div style="margin-bottom: 16px;">
+                 <label class="body-medium" style="margin-left: 12px; margin-bottom: 8px; display:block; font-weight: 500;">Department</label>
+                 <div class="chip-group" id="deptChips" style="flex-wrap: nowrap; overflow-x: auto;">
+                     <!-- Dept chips injected JS -->
+                     <div class="chip active">Select Dept</div>
+                 </div>
+            </div>
+
+            <div class="md-input-container" id="facultyInputContainer" style="opacity: 0.5;">
+                <span class="material-icons-round" style="color: var(--md-sys-color-primary)">person_search</span>
+                <input type="text" class="md-input" id="facultySearchInput" placeholder="Select a department first" disabled autocomplete="off">
+            </div>
+
+            <div id="facultyResults"></div>
+        </div>
+    </main>
+
+    <nav class="nav-bar">
+        <div class="nav-item active" data-target="view-hod">
+            <div class="nav-icon"><span class="material-icons-round">admin_panel_settings</span></div>
+            <span class="nav-label">HODs</span>
+        </div>
+        <div class="nav-item" data-target="view-faculty">
+            <div class="nav-icon"><span class="material-icons-round">groups</span></div>
+            <span class="nav-label">Faculty</span>
+        </div>
+    </nav>
+
+    <script>
+        /* [DATA BLOCK START] */
+        const facultyData = {
+            "ECE": [
+                { sno: 1, empId: "N/A", name: "Dr.M.Venkata Narayana", dept: "ECE", designation: "Professor", room: "R102", cabin: "1B1" },
+                { sno: 2, empId: "N/A", name: "Dr.M.Suman", dept: "ECE", designation: "Professor", room: "L-4", cabin: "N/A" },
+                { sno: 3, empId: "N/A", name: "Dr.I.Govardhani", dept: "ECE", designation: "Professor", room: "R403", cabin: "N/A" },
+                { sno: 4, empId: "N/A", name: "Dr.K.Ch.Sri Kavya", dept: "ECE", designation: "Professor", room: "R611", cabin: "R611" },
+                { sno: 5, empId: "N/A", name: "Dr.B.T.P.Madhav", dept: "ECE", designation: "Professor", room: "L709", cabin: "L709" },
+                { sno: 6, empId: "N/A", name: "Dr.K.Sarat Kumar", dept: "ECE", designation: "Professor", room: "C222", cabin: "C222" },
+                { sno: 7, empId: "N/A", name: "Dr.K.Hari Kishore", dept: "ECE", designation: "Professor", room: "C115", cabin: "C115" },
+                { sno: 8, empId: "N/A", name: "Dr.M.Sridhar", dept: "ECE", designation: "Professor", room: "R102", cabin: "1A6" },
+                { sno: 9, empId: "N/A", name: "Dr.D.Venkata Ratnam", dept: "ECE", designation: "Professor", room: "L701", cabin: "L701" },
+                { sno: 10, empId: "N/A", name: "Dr.G.V.Subbarao", dept: "ECE", designation: "Professor", room: "L702", cabin: "L702" },
+                { sno: 11, empId: "N/A", name: "Dr.M.Venu Gopala Rao", dept: "ECE", designation: "Professor", room: "C215B", cabin: "C215B" },
+                { sno: 12, empId: "N/A", name: "Dr.V.Rajesh", dept: "ECE", designation: "Professor", room: "C302", cabin: "C302" },
+                { sno: 13, empId: "N/A", name: "Dr.A.S.C.S.Sastry", dept: "ECE", designation: "Professor", room: "L409", cabin: "L409" },
+                { sno: 14, empId: "N/A", name: "Dr. Md.Z Rahman", dept: "ECE", designation: "Professor", room: "R102", cabin: "1A10" },
+                { sno: 15, empId: "N/A", name: "Dr.P.Venkat Vijay Kishore", dept: "ECE", designation: "Professor", room: "L703", cabin: "L703" },
+                { sno: 16, empId: "N/A", name: "Dr.P.Pardhasaradhi", dept: "ECE", designation: "Professor", room: "R102", cabin: "1A11" },
+                { sno: 17, empId: "N/A", name: "Dr.S.Koteswararao", dept: "ECE", designation: "Professor", room: "L702", cabin: "L702" },
+                { sno: 18, empId: "N/A", name: "Dr.K.Srinivasarao", dept: "ECE", designation: "Professor", room: "L706", cabin: "L706" },
+                { sno: 19, empId: "N/A", name: "Dr.M.Sujatha", dept: "ECE", designation: "Professor", room: "R102", cabin: "1A3" },
+                { sno: 20, empId: "N/A", name: "Dr.P. Satya Srinivas Babu", dept: "ECE", designation: "Professor", room: "C611", cabin: "C611" },
+                { sno: 21, empId: "N/A", name: "Dr.Habibulla Khan", dept: "ECE", designation: "Professor", room: "C106A", cabin: "C106A" },
+                { sno: 22, empId: "N/A", name: "Dr.Santosh Kumar", dept: "ECE", designation: "Professor", room: "C610", cabin: "C610" },
+                { sno: 23, empId: "N/A", name: "Dr.M.Ravi Kumar", dept: "ECE", designation: "Associate Professor", room: "R401", cabin: "4A14" },
+                { sno: 24, empId: "N/A", name: "Dr.K.Ravi Kumar", dept: "ECE", designation: "Associate Professor", room: "L409", cabin: "L409" },
+                { sno: 25, empId: "N/A", name: "Dr.G.Venkata Ganesh", dept: "ECE", designation: "Associate Professor", room: "R102", cabin: "1A5" },
+                { sno: 26, empId: "N/A", name: "Dr.M.Siva Kumar", dept: "ECE", designation: "Associate Professor", room: "M001", cabin: "M001" },
+                { sno: 27, empId: "N/A", name: "Dr.Syed Inthiyaz", dept: "ECE", designation: "Associate Professor", room: "C316", cabin: "C316" },
+                { sno: 28, empId: "N/A", name: "Dr.Fazal Noorbasha", dept: "ECE", designation: "Associate Professor", room: "R102", cabin: "1A2" },
+                { sno: 29, empId: "N/A", name: "Dr.Syed Shameem", dept: "ECE", designation: "Associate Professor", room: "R102", cabin: "1A9" },
+                { sno: 30, empId: "N/A", name: "Dr.G.R.K.Prasad", dept: "ECE", designation: "Associate Professor", room: "C316", cabin: "C316" },
+                { sno: 31, empId: "N/A", name: "Dr.D.Bhavana", dept: "ECE", designation: "Associate Professor", room: "R401", cabin: "4A17" },
+                { sno: 32, empId: "N/A", name: "Dr.V.Subba Reddy", dept: "ECE", designation: "Associate Professor", room: "R401", cabin: "4A16" },
+                { sno: 33, empId: "N/A", name: "Dr.C.Sreevardhan", dept: "ECE", designation: "Associate Professor", room: "L409", cabin: "L409" },
+                { sno: 34, empId: "N/A", name: "Dr.B.Suresh", dept: "ECE", designation: "Associate Professor", room: "R501", cabin: "5A13" },
+                { sno: 35, empId: "N/A", name: "Dr.Ch.Raghava Prasad", dept: "ECE", designation: "Associate Professor", room: "L409", cabin: "L409" },
+                { sno: 36, empId: "N/A", name: "Dr.D.Sreenivasa Rao", dept: "ECE", designation: "Associate Professor", room: "R401", cabin: "4A1" },
+                { sno: 37, empId: "N/A", name: "Dr.P.Saleem Akram", dept: "ECE", designation: "Associate Professor", room: "R401", cabin: "4A22" },
+                { sno: 38, empId: "N/A", name: "Dr.China Satyanarayana", dept: "ECE", designation: "Associate Professor", room: "L701", cabin: "L701" },
+                { sno: 39, empId: "N/A", name: "Dr.K.Rajesh Babu", dept: "ECE", designation: "Associate Professor", room: "R305", cabin: "3A4" },
+                { sno: 40, empId: "N/A", name: "Dr.G.Sai Krishna Santosh", dept: "ECE", designation: "Associate Professor", room: "R305", cabin: "3A5" },
+                { sno: 41, empId: "N/A", name: "Dr.A.V.Prabhu", dept: "ECE", designation: "Associate Professor", room: "R401", cabin: "4A24" },
+                { sno: 42, empId: "N/A", name: "Dr.Sampad Kumar Panda", dept: "ECE", designation: "Associate Professor", room: "R501", cabin: "5A18" },
+                { sno: 43, empId: "N/A", name: "Dr.R.S.Ernest Ravindran", dept: "ECE", designation: "Associate Professor", room: "R305", cabin: "3A10" },
+                { sno: 44, empId: "N/A", name: "Dr.Y.Usha Devi", dept: "ECE", designation: "Associate Professor", room: "R305", cabin: "3A6" },
+                { sno: 45, empId: "N/A", name: "Dr.K.Girija Sravani", dept: "ECE", designation: "Associate Professor", room: "L706", cabin: "L706" },
+                { sno: 46, empId: "N/A", name: "Dr.M.Kasi Prasad", dept: "ECE", designation: "Associate Professor", room: "R501", cabin: "5A23" },
+                { sno: 47, empId: "N/A", name: "Dr.N.Prabakaran", dept: "ECE", designation: "Associate Professor", room: "R305", cabin: "3A8" },
+                { sno: 48, empId: "N/A", name: "Dr.Vipul Agarwal", dept: "ECE", designation: "Associate Professor", room: "R305", cabin: "3A12" },
+                { sno: 49, empId: "N/A", name: "Dr.C.S. Preetham Reddy", dept: "ECE", designation: "Associate Professor", room: "R102", cabin: "1A8" },
+                { sno: 50, empId: "N/A", name: "Dr.Bukya Balaji", dept: "ECE", designation: "Associate Professor", room: "R401", cabin: "4A18" },
+                { sno: 51, empId: "N/A", name: "Dr.M.Muzammil Parvez", dept: "ECE", designation: "Associate Professor", room: "R401", cabin: "4A10" },
+                { sno: 52, empId: "N/A", name: "Dr.P.Syam Sundar", dept: "ECE", designation: "Associate Professor", room: "R305", cabin: "3A1" },
+                { sno: 53, empId: "N/A", name: "Dr.SV.Aswin Kumer", dept: "ECE", designation: "Associate Professor", room: "R401", cabin: "4A20" },
+                { sno: 54, empId: "N/A", name: "Dr.R.Revathi", dept: "ECE", designation: "Associate Professor", room: "R401", cabin: "4A12" },
+                { sno: 55, empId: "N/A", name: "Dr.S.Rooban", dept: "ECE", designation: "Associate Professor", room: "R401", cabin: "4A13" },
+                { sno: 56, empId: "N/A", name: "Dr.Chella Santhosh", dept: "ECE", designation: "Associate Professor", room: "R401", cabin: "4A15" },
+                { sno: 57, empId: "N/A", name: "Dr.S.Arunmetha", dept: "ECE", designation: "Associate Professor", room: "R401", cabin: "4B2" },
+                { sno: 58, empId: "N/A", name: "Dr.E.Kiran Kumar", dept: "ECE", designation: "Associate Professor", room: "R305", cabin: "3A2" },
+                { sno: 59, empId: "N/A", name: "Dr.Aravind Kilaru", dept: "ECE", designation: "Associate Professor", room: "R305", cabin: "3A4" },
+                { sno: 60, empId: "N/A", name: "Dr.Aravindhan Alagarsamy", dept: "ECE", designation: "Associate Professor", room: "R401", cabin: "4A8" },
+                { sno: 61, empId: "N/A", name: "Dr.Abhishek Pahuja", dept: "ECE", designation: "Associate Professor", room: "R501", cabin: "5A21" },
+                { sno: 62, empId: "N/A", name: "Dr.Sumit Bhushan", dept: "ECE", designation: "Associate Professor", room: "R305", cabin: "3A9" },
+                { sno: 63, empId: "N/A", name: "Dr.Vivekananthan Venkateswaran", dept: "ECE", designation: "Associate Professor", room: "C611", cabin: "C611" },
+                { sno: 64, empId: "N/A", name: "Dr.SR Srither", dept: "ECE", designation: "Associate Professor", room: "R401", cabin: "4A11" },
+                { sno: 65, empId: "N/A", name: "Dr.Sandip Swarnakar", dept: "ECE", designation: "Associate Professor", room: "R501", cabin: "5A19" },
+                { sno: 66, empId: "N/A", name: "Dr.K.Sripath Roy", dept: "ECE", designation: "Assistant Professor", room: "C206", cabin: "C206" },
+                { sno: 67, empId: "N/A", name: "Dr.K.Sony", dept: "ECE", designation: "Assistant Professor", room: "R401", cabin: "4A9" },
+                { sno: 68, empId: "N/A", name: "Mr.P.Srikanth Reddy", dept: "ECE", designation: "Assistant Professor", room: "R106", cabin: "R106" },
+                { sno: 69, empId: "N/A", name: "Dr.K.Uday Kiran", dept: "ECE", designation: "Assistant Professor", room: "C114B", cabin: "C114B" },
+                { sno: 70, empId: "N/A", name: "Dr.K.Suresh Kumar", dept: "ECE", designation: "Assistant Professor", room: "R401", cabin: "4A21" },
+                { sno: 71, empId: "N/A", name: "Dr.K.V.Sowmya", dept: "ECE", designation: "Assistant Professor", room: "C413", cabin: "C413" },
+                { sno: 72, empId: "N/A", name: "Mr.M.Lakshmana Kumar", dept: "ECE", designation: "Assistant Professor", room: "C214B", cabin: "C214B" },
+                { sno: 73, empId: "N/A", name: "Dr.S.Vamsee Krishna", dept: "ECE", designation: "Assistant Professor", room: "R102", cabin: "1A1" },
+                { sno: 74, empId: "N/A", name: "Dr.Atul Kumar", dept: "ECE", designation: "Assistant Professor", room: "R102", cabin: "1A4" },
+                { sno: 75, empId: "N/A", name: "Dr.SK.Hasane Ahammad", dept: "ECE", designation: "Assistant Professor", room: "L704A", cabin: "L704A" },
+                { sno: 76, empId: "N/A", name: "Dr.Debajit Deb", dept: "ECE", designation: "Assistant Professor", room: "R305", cabin: "3A3" },
+                { sno: 77, empId: "N/A", name: "Dr.Vasimalla Yesudasu", dept: "ECE", designation: "Assistant Professor", room: "R608", cabin: "R608" },
+                { sno: 78, empId: "N/A", name: "Mr.M.Ajay Babu", dept: "ECE", designation: "Assistant Professor", room: "R005", cabin: "R005" },
+                { sno: 79, empId: "N/A", name: "Dr.Nishant Kumar", dept: "ECE", designation: "Assistant Professor", room: "R401", cabin: "4A19" },
+                { sno: 80, empId: "N/A", name: "Dr.Vyoma Singh", dept: "ECE", designation: "Assistant Professor", room: "R102", cabin: "1B4" },
+                { sno: 81, empId: "N/A", name: "Dr.Balaji Ramachandran", dept: "ECE", designation: "Assistant Professor", room: "R401", cabin: "4A23" },
+                { sno: 82, empId: "N/A", name: "Ms.P.Sivani", dept: "ECE", designation: "Assistant Professor", room: "R305", cabin: "3B4" },
+                { sno: 83, empId: "N/A", name: "Mr.Sripathi Siva Prasad", dept: "ECE", designation: "Assistant Professor", room: "R608", cabin: "R608" },
+                { sno: 84, empId: "N/A", name: "Dr.Sourabh Jain", dept: "ECE", designation: "Assistant Professor", room: "R401", cabin: "4B3" },
+            ],
+            "CSE-1": [
+                { sno: 1, empId: 1177, name: "Dr. Ch. Radhika Rani", dept: "CSE-1", room: "C215A", cabin: "CABIN" },
+                { sno: 2, empId: 1323, name: "Ms. M V B T Santhi", dept: "CSE-1", room: "C321A", cabin: "11" },
+                { sno: 3, empId: 3841, name: "Mrs. K. Swetha", dept: "CSE-1", room: "C305", cabin: "2" },
+                { sno: 4, empId: 3909, name: "Dr. CHM SAIBABA", dept: "CSE-1", room: "C305", cabin: "22" },
+                { sno: 5, empId: 3915, name: "Mr. S. SANDEEP KUMAR", dept: "CSE-1", room: "C305", cabin: "24" },
+                { sno: 6, empId: 3948, name: "Dr K Rajyalakshmi", dept: "CSE-1", room: "C305", cabin: "15" },
+                { sno: 7, empId: 4414, name: "Prof. V HARI KIRAN", dept: "CSE-1", room: "C101", cabin: "CABIN" },
+                { sno: 8, empId: 4707, name: "Dr M Kavitha", dept: "CSE-1", room: "C321A2", cabin: "CABIN" },
+                { sno: 9, empId: 4750, name: "Dr. R. Venu Babu", dept: "CSE-1", room: "C216", cabin: "CABIN" },
+                { sno: 10, empId: 4863, name: "Dr. S. Anjali Devi", dept: "CSE-1", room: "C321A2", cabin: "2" },
+                { sno: 11, empId: 4935, name: "Dr. K. SWARNA", dept: "CSE-1", room: "C221A2", cabin: "CABIN" },
+                { sno: 12, empId: 5046, name: "Dr. Moulana Mohammed", dept: "CSE-1", room: "C312", cabin: "CABIN" },
+                { sno: 13, empId: 5291, name: "Dr. K. Amarendra", dept: "CSE-1", room: "C316", cabin: "CABIN" },
+                { sno: 14, empId: 5394, name: "Dr. T SANTHI SRI", dept: "CSE-1", room: "C215A", cabin: "CABIN" },
+                { sno: 15, empId: 5420, name: "Dr. B Venkateswarlu", dept: "CSE-1", room: "C305B", cabin: "CABIN" },
+                { sno: 16, empId: 5427, name: "Dr. Maganti Syamala", dept: "CSE-1", room: "C305", cabin: "13" },
+                { sno: 17, empId: 6283, name: "Mr. ANDE PAVAN KUMAR", dept: "CSE-1", room: "C305", cabin: "21" },
+                { sno: 18, empId: 6617, name: "Mrs. Ch N Lakshmi Sowjanya", dept: "CSE-1", room: "C305", cabin: "11" },
+                { sno: 19, empId: 6620, name: "Arepalli Gopi", dept: "CSE-1", room: "C106", cabin: "CABIN" },
+                { sno: 20, empId: 6665, name: "Dr. G.Raja", dept: "CSE-1", room: "C321A", cabin: "9" },
+                { sno: 21, empId: 6686, name: "Dr. b Sreedhar", dept: "CSE-1", room: "C321A", cabin: "3" },
+                { sno: 22, empId: 6728, name: "Dr. T. Anuradha", dept: "CSE-1", room: "C305", cabin: "8" },
+                { sno: 23, empId: 6860, name: "Dr. Asesh Kumar Tripathy", dept: "CSE-1", room: "C321A", cabin: "8" },
+                { sno: 24, empId: 7273, name: "Dr. YOGESH KUMAR SHARMA", dept: "CSE-1", room: "M110", cabin: "1" },
+                { sno: 25, empId: 7347, name: "Dr. A. Veera Swamy", dept: "CSE-1", room: "C321A", cabin: "5" },
+                { sno: 26, empId: 7385, name: "K Sreekanth", dept: "CSE-1", room: "C305", cabin: "4" },
+                { sno: 27, empId: 7633, name: "Mr. G Dineshnath", dept: "CSE-1", room: "C305", cabin: "18" },
+                { sno: 28, empId: 7651, name: "Mr. THAMODHARAN ARUMUGAM", dept: "CSE-1", room: "R502", cabin: "1" },
+                { sno: 29, empId: 7809, name: "Dr P V Sivarambabu", dept: "CSE-1", room: "C321A", cabin: "4" },
+                { sno: 30, empId: 7958, name: "Dr. Smitha Chowdary Ch", dept: "CSE-1", room: "M309", cabin: "I" },
+                { sno: 31, empId: 7991, name: "Mrs. M. Uma Maheswari", dept: "CSE-1", room: "C305", cabin: "5" },
+                { sno: 32, empId: 8051, name: "Mr. R. Seetharam", dept: "CSE-1", room: "C305B", cabin: "CABIN" },
+                { sno: 33, empId: 8054, name: "Dr. T. Preethi Priyanka", dept: "CSE-1", room: "C305", cabin: "7" },
+                { sno: 34, empId: 8075, name: "Mr. Syed Mohammed Azmal", dept: "CSE-1", room: "C305", cabin: "3" },
+                { sno: 35, empId: 8076, name: "Mrs. A Thanuja", dept: "CSE-1", room: "C305", cabin: "12" },
+                { sno: 36, empId: 8077, name: "Mr. D Mani Mohan", dept: "CSE-1", room: "C305", cabin: "10" },
+                { sno: 37, empId: 8078, name: "Dr. Y. MadhaviLatha", dept: "CSE-1", room: "C321A", cabin: "10" },
+                { sno: 38, empId: 8087, name: "SETTI RAJESWARI", dept: "CSE-1", room: "C305", cabin: "14" },
+                { sno: 39, empId: 8097, name: "Dr. Munish Kumar", dept: "CSE-1", room: "C321A", cabin: "1" },
+                { sno: 40, empId: 8188, name: "Dr. S. PHANI KUMAR", dept: "CSE-1", room: "C305", cabin: "23" },
+                { sno: 41, empId: 8194, name: "Dr. B Lakshmi Ramani", dept: "CSE-1", room: "C321A", cabin: "12" },
+                { sno: 42, empId: 8195, name: "Mrs. B. Mery Sowjanya", dept: "CSE-1", room: "C306B", cabin: "1" },
+                { sno: 43, empId: 8226, name: "Dr. Balasubramani S", dept: "CSE-1", room: "C321A", cabin: "7" },
+                { sno: 44, empId: 8227, name: "Mr. G. Anjaneyulu", dept: "CSE-1", room: "C305", cabin: "20" },
+                { sno: 45, empId: 8232, name: "Dr K. Vijaya Kumar", dept: "CSE-1", room: "C321A", cabin: "6" },
+                { sno: 46, empId: 8369, name: "Mr. B. Elangovan", dept: "CSE-1", room: "C305", cabin: "9" },
+                { sno: 47, empId: 8607, name: "Dr P Anusha", dept: "CSE-1", room: "C305", cabin: "1" },
+                { sno: 48, empId: 8865, name: "Ms. B Kavya", dept: "CSE-1", room: "C305", cabin: "16" },
+                { sno: 49, empId: 8982, name: "Dr. L. Prasanna Kumar", dept: "CSE-1", room: "C305", cabin: "17" },
+                { sno: 50, empId: 9128, name: "Dr. M V Praveen Kumar", dept: "CSE-1", room: "C305", cabin: "19" },
+                { sno: 51, empId: 9152, name: "ALURI SANJEEV KUMAR", dept: "CSE-1", room: "R502", cabin: "2" },
+                { sno: 52, empId: 9582, name: "Dr. Bijay KSS Pattanaik", dept: "CSE-1", room: "C306B", cabin: "4" },
+                { sno: 53, empId: 9596, name: "Dr. Gurudatta Verma", dept: "CSE-1", room: "C306B", cabin: "3" },
+                { sno: 54, empId: 9602, name: "Dr. M. Rama Rajeswari", dept: "CSE-1", room: "C306B", cabin: "2" }
+            ],
+            "CSE-2": [
+                { sno: 1, empId: 1379, name: "Dr. K.V.DURGA KIRAN", dept: "CSE-2", room: "C215B", cabin: "CABIN" },
+                { sno: 2, empId: 1498, name: "Dr. P. V. VARA PRASAD", dept: "CSE-2", room: "M109", cabin: "1" },
+                { sno: 3, empId: 1834, name: "Mr. M.VISHNUVARDHAN", dept: "CSE-2", room: "M116", cabin: "2" },
+                { sno: 4, empId: 2496, name: "Dr. PEDDADA VENKATESWARA RAO", dept: "CSE-2", room: "M116", cabin: "1" },
+                { sno: 5, empId: 2843, name: "Dr. B.VIJAYA BABU", dept: "CSE-2", room: "C221A3", cabin: "CABIN" },
+                { sno: 6, empId: 3658, name: "Dr. G.PRADEEPINI", dept: "CSE-2", room: "C214", cabin: "CABIN" },
+                { sno: 7, empId: 3908, name: "Dr. NICHENAMETLA RAJESH", dept: "CSE-2", room: "C213", cabin: "CABIN" },
+                { sno: 8, empId: 4056, name: "Mr. M.CHANDAN", dept: "CSE-2", room: "M109", cabin: "2" },
+                { sno: 9, empId: 4821, name: "Dr. DASARI RAMESH", dept: "CSE-2", room: "C205", cabin: "1" },
+                { sno: 10, empId: 5372, name: "Mr. SHAIKSHAVALI SHAIK", dept: "CSE-2", room: "C105", cabin: "14" },
+                { sno: 11, empId: 5422, name: "Dr. MOTHUKURI RADHA", dept: "CSE-2", room: "M115", cabin: "1" },
+                { sno: 12, empId: 5495, name: "Dr. T. PRAVEEN", dept: "CSE-2", room: "M116", cabin: "3" },
+                { sno: 13, empId: 5659, name: "Dr. PVVS SRINIVAS", dept: "CSE-2", room: "C312", cabin: "CABIN" },
+                { sno: 14, empId: 5886, name: "Dr. KUNDA VENKATA PRASAD", dept: "CSE-2", room: "C205A", cabin: "CABIN" },
+                { sno: 15, empId: 5900, name: "Dr. VIJAY KUMAR BURUGARI", dept: "CSE-2", room: "C321A1", cabin: "CABIN" },
+                { sno: 16, empId: 5908, name: "Dr. N RAGHAVENDRA SAI", dept: "CSE-2", room: "M107", cabin: "3" },
+                { sno: 17, empId: 6040, name: "Dr. G P SARADHI VARMA", dept: "CSE-2", room: "C001", cabin: "CABIN" },
+                { sno: 18, empId: 6096, name: "Mr. J.V.N.RAMESH", dept: "CSE-2", room: "C205", cabin: "18" },
+                { sno: 19, empId: 6584, name: "Mr. GARIGIPATI RAMA KRISHNA", dept: "CSE-2", room: "C205", cabin: "15" },
+                { sno: 20, empId: 6616, name: "Mr. DODDI SURESH KUMAR", dept: "CSE-2", room: "C221A", cabin: "11" },
+                { sno: 21, empId: 6618, name: "Dr. B BIKRAM KUMAR", dept: "CSE-2", room: "C223", cabin: "1" },
+                { sno: 22, empId: 6619, name: "Dr. S ARAVINTH SESHADRI", dept: "CSE-2", room: "C206", cabin: "10" },
+                { sno: 23, empId: 6786, name: "Dr. K SWATHI", dept: "CSE-2", room: "C214", cabin: "CABIN" },
+                { sno: 24, empId: 6874, name: "Dr. YAMUNA DEVI", dept: "CSE-2", room: "M103", cabin: "1" },
+                { sno: 25, empId: 6922, name: "Dr. NESARANI", dept: "CSE-2", room: "M103", cabin: "2" },
+                { sno: 26, empId: 6931, name: "Dr. VEERA ANKALU", dept: "CSE-2", room: "C206", cabin: "11" },
+                { sno: 27, empId: 6932, name: "Dr. RENUKA KOLANDASAMY", dept: "CSE-2", room: "C221A", cabin: "8" },
+                { sno: 28, empId: 6934, name: "Ms. CH. SABITHA", dept: "CSE-2", room: "L606", cabin: "10" },
+                { sno: 29, empId: 7004, name: "Mr. CHITTIBABU RAVELA", dept: "CSE-2", room: "C205", cabin: "16" },
+                { sno: 30, empId: 7029, name: "Mr. P ANANTHA RAO", dept: "CSE-2", room: "M119", cabin: "1" },
+                { sno: 31, empId: 7152, name: "Mr. B NAMA SIVAYAM", dept: "CSE-2", room: "C105", cabin: "4" },
+                { sno: 32, empId: 7190, name: "Dr. ELANGOVAN GURUVA REDDY", dept: "CSE-2", room: "C205A", cabin: "CABIN" },
+                { sno: 33, empId: 7239, name: "Dr. KANDEPU BALA VENKATA BRAHMARAO", dept: "CSE-2", room: "L401", cabin: "CABIN" },
+                { sno: 34, empId: 7255, name: "Dr. T K RAMA KRISHNA RAO", dept: "CSE-2", room: "F009", cabin: "CABIN" },
+                { sno: 35, empId: 7366, name: "Mr. VUYYURU LAKSHMA REDDY", dept: "CSE-2", room: "C205", cabin: "17" },
+                { sno: 36, empId: 7391, name: "Dr. ARPIT JAIN", dept: "CSE-2", room: "M110", cabin: "2" },
+                { sno: 37, empId: 7401, name: "Mr. RAJESH TULASI", dept: "CSE-2", room: "C205", cabin: "2" },
+                { sno: 38, empId: 7414, name: "Dr. ADAPA GOPI", dept: "CSE-2", room: "M107", cabin: "1" },
+                { sno: 39, empId: 7419, name: "Dr. LEENA ARYA", dept: "CSE-2", room: "M104", cabin: "1" },
+                { sno: 40, empId: 7510, name: "Mr. DAYANIDHI MOHAPATRA", dept: "CSE-2", room: "C223", cabin: "10" },
+                { sno: 41, empId: 7792, name: "Dr. NAGAMANI CHIPPADA", dept: "CSE-2", room: "C206", cabin: "16" },
+                { sno: 42, empId: 7814, name: "Dr. K GURNADH GUPTA", dept: "CSE-2", room: "C205", cabin: "3" },
+                { sno: 43, empId: 7822, name: "Mr. RAJESH BINGU", dept: "CSE-2", room: "C221A", cabin: "3" },
+                { sno: 44, empId: 7936, name: "Ms. V PRASANTHI", dept: "CSE-2", room: "C221A", cabin: "4" },
+                { sno: 45, empId: 7960, name: "Dr. RAVEENDRA REDDY E", dept: "CSE-2", room: "C221A", cabin: "9" },
+                { sno: 46, empId: 7984, name: "Mr. PANDIANATHAN MURUGESAN", dept: "CSE-2", room: "C223", cabin: "16" },
+                { sno: 47, empId: 7985, name: "Dr. MURALI KRISHNA PUTTAGUNTA", dept: "CSE-2", room: "C205", cabin: "19" },
+                { sno: 48, empId: 7986, name: "Mr. DINESH CHANDRA PANCHARIA", dept: "CSE-2", room: "R305", cabin: "27" },
+                { sno: 49, empId: 7999, name: "Dr. V V JAYA RAMA KRISHNAIAH", dept: "CSE-2", room: "C321A1", cabin: "CABIN" },
+                { sno: 50, empId: 8000, name: "Dr. SNV Jyotshna Devi K", dept: "CSE-2", room: "C206", cabin: "20" },
+                { sno: 51, empId: 8020, name: "Ms. NATHA PRIYA", dept: "CSE-2", room: "C205", cabin: "4" },
+                { sno: 52, empId: 8021, name: "Ms. DEEPTHI NATHA", dept: "CSE-2", room: "C206", cabin: "4" },
+                { sno: 53, empId: 8055, name: "Mr. B ARUN KUMAR", dept: "CSE-2", room: "C205", cabin: "5" },
+                { sno: 54, empId: 8059, name: "Ms. PUNYALA RAMADEVI", dept: "CSE-2", room: "C205", cabin: "6" },
+                { sno: 55, empId: 8080, name: "Ms. KAVITHA SARIHADDU", dept: "CSE-2", room: "C223", cabin: "2" },
+                { sno: 56, empId: 8084, name: "Ms. ALUR PRANEETHA", dept: "CSE-2", room: "C205", cabin: "7" },
+                { sno: 57, empId: 8088, name: "Dr. MOHD SHAMSH TABAREJ", dept: "CSE-2", room: "C223", cabin: "3" },
+                { sno: 58, empId: 8104, name: "Dr. SATRUGHAN KUMAR", dept: "CSE-2", room: "C223", cabin: "4" },
+                { sno: 59, empId: 8110, name: "Ms. ANUMULA SRUTHI", dept: "CSE-2", room: "C205", cabin: "8" },
+                { sno: 60, empId: 8120, name: "Mr. S JAGAN MOHAN", dept: "CSE-2", room: "L606", cabin: "7" },
+                { sno: 61, empId: 8129, name: "Dr. PENUBAKA BALAJI", dept: "CSE-2", room: "C223", cabin: "5" },
+                { sno: 62, empId: 8130, name: "Mr. RUDRAMANI BHUTIA", dept: "CSE-2", room: "C223", cabin: "6" },
+                { sno: 63, empId: 8137, name: "Dr. P V ANUSHA", dept: "CSE-2", room: "C206", cabin: "18" },
+                { sno: 64, empId: 8146, name: "Ms. POTHUMARTHI SRIDEVI", dept: "CSE-2", room: "C223", cabin: "12" },
+                { sno: 65, empId: 8147, name: "Dr. KODALI SADHANA", dept: "CSE-2", room: "C223", cabin: "20" },
+                { sno: 66, empId: 8148, name: "Ms. KADIYAM NASARAMMA", dept: "CSE-2", room: "C223", cabin: "7" },
+                { sno: 67, empId: 8154, name: "Mr. BANGARU BALAKRISHNA", dept: "CSE-2", room: "C205", cabin: "9" },
+                { sno: 68, empId: 8163, name: "Mr. LAVUDIYA NARASIMHA SWAMY", dept: "CSE-2", room: "R305", cabin: "26" },
+                { sno: 69, empId: 8164, name: "Ms. GNANADEEPTHI BITRA", dept: "CSE-2", room: "C206", cabin: "1" },
+                { sno: 70, empId: 8168, name: "Ms. K ANJU ARAVIND", dept: "CSE-2", room: "C205", cabin: "10" },
+                { sno: 71, empId: 8171, name: "Dr. S V SURESH BABU MATLA", dept: "CSE-2", room: "C221A", cabin: "1" },
+                { sno: 72, empId: 8172, name: "Dr. B ANNAPURNA", dept: "CSE-2", room: "C205", cabin: "24" },
+                { sno: 73, empId: 8175, name: "Mr. MACHARLA SIVUDU", dept: "CSE-2", room: "C206", cabin: "9" },
+                { sno: 74, empId: 8176, name: "Mr. YENUGU SIVARAMAIAH", dept: "CSE-2", room: "C223", cabin: "8" },
+                { sno: 75, empId: 8177, name: "Dr. KATAKAM VENKATESWARA RAO", dept: "CSE-2", room: "C206", cabin: "2" },
+                { sno: 76, empId: 8190, name: "Ms. M TEJO LAKSHMI", dept: "CSE-2", room: "C221A", cabin: "5" },
+                { sno: 77, empId: 8193, name: "Ms. DASARI SAILAJA", dept: "CSE-2", room: "C105", cabin: "9" },
+                { sno: 78, empId: 8196, name: "Dr. VENKATA RAO MADDUMALA", dept: "CSE-2", room: "C105", cabin: "6" },
+                { sno: 79, empId: 8199, name: "Mr. RAMBABU KALATHOTI", dept: "CSE-2", room: "C223", cabin: "9" },
+                { sno: 80, empId: 8200, name: "Ms. KHADI LALITHA VANISREE", dept: "CSE-2", room: "C223", cabin: "11" },
+                { sno: 81, empId: 8282, name: "Dr. UPPULURI LAKSHMI SOUNDHARYA", dept: "CSE-2", room: "C206", cabin: "15" },
+                { sno: 82, empId: 8296, name: "Dr. VANDOTH SRINIVASA RAO", dept: "CSE-2", room: "C206", cabin: "12" },
+                { sno: 83, empId: 8297, name: "Dr. MALLADI RAVISANKAR", dept: "CSE-2", room: "M107", cabin: "2" },
+                { sno: 84, empId: 8323, name: "Dr. BADUGU SAMATHA", dept: "CSE-2", room: "M104", cabin: "2" },
+                { sno: 85, empId: 8335, name: "Mr. PINAPATI LAKSHMANA RAO", dept: "CSE-2", room: "L606", cabin: "8" },
+                { sno: 86, empId: 8339, name: "Dr. R S M LAKSHMI PATIBANDLA", dept: "CSE-2", room: "C221A", cabin: "10" },
+                { sno: 87, empId: 8353, name: "Ms. DRAKSHAYANI SIRIAMSETTI", dept: "CSE-2", room: "L606", cabin: "2" },
+                { sno: 88, empId: 8382, name: "Ms. BANDI PRAMEELARANI", dept: "CSE-2", room: "C321A", cabin: "15" },
+                { sno: 89, empId: 8416, name: "Dr. D PRAMODH KRISHNA", dept: "CSE-2", room: "C105", cabin: "10" },
+                { sno: 90, empId: 8428, name: "Dr. ADDANKI MOUNIKA", dept: "CSE-2", room: "C223", cabin: "13" },
+                { sno: 91, empId: 8435, name: "Dr. MADABATTULA P J SANTOSH KUMAR", dept: "CSE-2", room: "C206", cabin: "3" },
+                { sno: 92, empId: 8440, name: "Dr. CHALLAPALLI JHANSI RANI", dept: "CSE-2", room: "C206", cabin: "17" },
+                { sno: 93, empId: 8490, name: "Mr. JITU GOPAIH", dept: "CSE-2", room: "C105", cabin: "11" },
+                { sno: 94, empId: 8533, name: "Dr. P L KISHAN KUMAR REDDY", dept: "CSE-2", room: "C421A2", cabin: "3" },
+                { sno: 95, empId: 8565, name: "Dr. MOHAMMAD SHAHID", dept: "CSE-2", room: "C206", cabin: "13" },
+                { sno: 96, empId: 8592, name: "Dr. YELISELA RAJESH", dept: "CSE-2", room: "C205", cabin: "21" },
+                { sno: 97, empId: 8635, name: "Dr. P. PRAVEEN KUMAR", dept: "CSE-2", room: "C216", cabin: "CABIN" },
+                { sno: 98, empId: 8701, name: "Mr. MOHAMMAD ASHIQUE AZAD", dept: "CSE-2", room: "C105", cabin: "12" },
+                { sno: 99, empId: 8707, name: "Mr. ARAVIND NALAMOTHU", dept: "CSE-2", room: "C205", cabin: "23" },
+                { sno: 100, empId: 8800, name: "Mr. JONATHAN BATHULA", dept: "CSE-2", room: "C206", cabin: "14" },
+                { sno: 101, empId: 8806, name: "Dr. T CHITHRAKUMAR", dept: "CSE-2", room: "C205", cabin: "11" },
+                { sno: 102, empId: 8814, name: "Dr. P PRABAKARAN", dept: "CSE-2", room: "C205", cabin: "12" },
+                { sno: 103, empId: 8818, name: "Mr. FAIZAL NUJUMUDEEN", dept: "CSE-2", room: "R305", cabin: "25" },
+                { sno: 104, empId: 8820, name: "Mrs. BOBBA SAHITHI", dept: "CSE-2", room: "C105", cabin: "8" },
+                { sno: 105, empId: 8823, name: "Mr. MUPPIDI SOMA SUNDARA RAO", dept: "CSE-2", room: "L606", cabin: "9" },
+                { sno: 106, empId: 8836, name: "Ms. DUDIGAM RAMYA", dept: "CSE-2", room: "L606", cabin: "3" },
+                { sno: 107, empId: 8853, name: "Mr. KRISHNA KISHORE THOTA", dept: "CSE-2", room: "C105", cabin: "13" },
+                { sno: 108, empId: 8864, name: "Mr. VADDE SUJAN BABU", dept: "CSE-2", room: "C223", cabin: "14" },
+                { sno: 109, empId: 8873, name: "Ms. T. SAI LAKSHMI", dept: "CSE-2", room: "C205", cabin: "13" },
+                { sno: 110, empId: 8874, name: "Dr. TARAK HUSSAIN", dept: "CSE-2", room: "L606", cabin: "4" },
+                { sno: 111, empId: 8899, name: "Dr. V. KRISHNA REDDY", dept: "CSE-2", room: "F101", cabin: "CABIN" },
+                { sno: 112, empId: 8905, name: "Dr. K. ANU RADHA", dept: "CSE-2", room: "M103", cabin: "3" },
+                { sno: 113, empId: 8906, name: "Mr. SHAIK JILANI BASHA", dept: "CSE-2", room: "R305", cabin: "23" },
+                { sno: 114, empId: 8909, name: "Dr. MANIKYA PRASUNA", dept: "CSE-2", room: "C214", cabin: "CABIN" },
+                { sno: 115, empId: 8913, name: "Dr. G RAVIKANTH", dept: "CSE-2", room: "C221A2", cabin: "CABIN" },
+                { sno: 116, empId: 8916, name: "Dr. V SIVARAMARAJU VETUKURI", dept: "CSE-2", room: "C205", cabin: "22" },
+                { sno: 117, empId: 8922, name: "Ms. ELISABETH SUSAN DEVARAPALLI", dept: "CSE-2", room: "L606", cabin: "1" },
+                { sno: 118, empId: 8964, name: "Dr. B. TIRAPATHI REDDY (HOD)", dept: "CSE-2", room: "C203", cabin: "CABIN" },
+                { sno: 119, empId: 8969, name: "Ms. SATHYAVANI ADDANKI", dept: "CSE-2", room: "C221A", cabin: "6" },
+                { sno: 120, empId: 8978, name: "Dr. KURAGANTI SANTHI", dept: "CSE-2", room: "C206", cabin: "5" },
+                { sno: 121, empId: 8979, name: "Ms. BADIPATI SIVAGANGA", dept: "CSE-2", room: "C223", cabin: "15" },
+                { sno: 122, empId: 8981, name: "Ms. SAMPATHIRAO SUNEETHA", dept: "CSE-2", room: "C105", cabin: "1" },
+                { sno: 123, empId: 8995, name: "Dr. AMIT KUMAR KAR", dept: "CSE-2", room: "C221A", cabin: "7" },
+                { sno: 124, empId: 8996, name: "Mr. SHIYAM V", dept: "CSE-2", room: "L606", cabin: "5" },
+                { sno: 125, empId: 8997, name: "Ms. MAHESWARI BANDI", dept: "CSE-2", room: "C205", cabin: "20" },
+                { sno: 126, empId: 9020, name: "Ms. EDUPUGANTI MOUNIKA", dept: "CSE-2", room: "C105", cabin: "2" },
+                { sno: 127, empId: 9028, name: "Mr. VENKATA RAO JAVVAJI", dept: "CSE-2", room: "C105", cabin: "3" },
+                { sno: 128, empId: 9033, name: "Mr. VELCHURI BALAJI", dept: "CSE-2", room: "C206", cabin: "6" },
+                { sno: 129, empId: 9034, name: "Mr. SANDEEP NANDA", dept: "CSE-2", room: "C206", cabin: "7" },
+                { sno: 130, empId: 9035, name: "Mr. SINGARAJU SRINIVASULU", dept: "CSE-2", room: "C105", cabin: "5" },
+                { sno: 131, empId: 9037, name: "Ms. SHAIK SANHEERA", dept: "CSE-2", room: "C105", cabin: "15" },
+                { sno: 132, empId: 9038, name: "Ms. C V K SIRISHA", dept: "CSE-2", room: "C105", cabin: "16" },
+                { sno: 133, empId: 9101, name: "Dr. M GEETHA", dept: "CSE-2", room: "C205", cabin: "14" },
+                { sno: 134, empId: 9131, name: "Ms. SUROJU LEKHANA SRILAKSHMI", dept: "CSE-2", room: "C223", cabin: "17" },
+                { sno: 135, empId: 9255, name: "Ms. PRAVALLIKA K.", dept: "CSE-2", room: "L606", cabin: "6" },
+                { sno: 136, empId: 9377, name: "Mr. NIMMAGADDA YASWANTH SAI", dept: "CSE-2", room: "R305", cabin: "24" },
+                { sno: 137, empId: 9391, name: "Ms. T. SAILAJA", dept: "CSE-2", room: "C105", cabin: "7" },
+                { sno: 138, empId: 9413, name: "Dr. CHAPPALA RAMADEVI", dept: "CSE-2", room: "C321A", cabin: "14" },
+                { sno: 139, empId: 9427, name: "Mr. CHANDU DELHI POLICE", dept: "CSE-2", room: "C206", cabin: "8" },
+                { sno: 140, empId: 9452, name: "Dr. SUJITH ARIYAPADATH", dept: "CSE-2", room: "L606", cabin: "11" },
+                { sno: 141, empId: 9484, name: "NALLURI VENKATA MADHU BINDU", dept: "CSE-2", room: "C221A", cabin: "2" },
+                { sno: 142, empId: 9634, name: "Mr. N Vijay Gopal", dept: "CSE-2", room: "L606", cabin: "12" }
+            ],
+            "CSE-3": [
+                { sno: 1, empId: 2486, name: "Dr. B. CHAITANYA KRISHNA", dept: "CSE-3", room: "C104", cabin: "CABIN" },
+                { sno: 2, empId: 2499, name: "Dr. TATA RAVI KUMAR", dept: "CSE-3", room: "C221A3", cabin: "CABIN" },
+                { sno: 3, empId: 2934, name: "Dr. G. SIVANAGESWARA RAO", dept: "CSE-3", room: "C521A1", cabin: "CABIN" },
+                { sno: 4, empId: 2940, name: "Dr. K.V.V.SATYANARAYANA", dept: "CSE-3", room: "C221A4", cabin: "CABIN" },
+                { sno: 5, empId: 3173, name: "Dr. N. SRINIVASU", dept: "CSE-3", room: "C215B", cabin: "CABIN" },
+                { sno: 6, empId: 3849, name: "Dr. T. VAMSIDHAR", dept: "CSE-3", room: "C405", cabin: "21" },
+                { sno: 7, empId: 4242, name: "Dr. RAJARAJESWARI POTHURAJU", dept: "CSE-3", room: "C513", cabin: "CABIN" },
+                { sno: 8, empId: 4826, name: "Dr. P. NAGESH", dept: "CSE-3", room: "C521A1", cabin: "CABIN" },
+                { sno: 9, empId: 5237, name: "Dr. P. VIDYULLATHA", dept: "CSE-3", room: "C509A", cabin: "CABIN" },
+                { sno: 10, empId: 5887, name: "Dr. S. SRI HARSHA", dept: "CSE-3", room: "C515B", cabin: "CABIN" },
+                { sno: 11, empId: 6216, name: "Mr. TIRANDASU RAVI KUMAR", dept: "CSE-3", room: "C405", cabin: "20" },
+                { sno: 12, empId: 6280, name: "Dr. G. VEERRAJU", dept: "CSE-3", room: "C405", cabin: "19" },
+                { sno: 13, empId: 6799, name: "Dr. A SENTHIL (HOD)", dept: "CSE-3", room: "C503", cabin: "CABIN" },
+                { sno: 14, empId: 7026, name: "Mr. R RANJITH KUMAR", dept: "CSE-3", room: "C223", cabin: "18" },
+                { sno: 15, empId: 7097, name: "Ms. B. YAMINI SUPRIYA", dept: "CSE-3", room: "C405", cabin: "18" },
+                { sno: 16, empId: 7140, name: "Mr. P. CHANDRA MOHAN RAI", dept: "CSE-3", room: "R605", cabin: "1" },
+                { sno: 17, empId: 7145, name: "Ms. P. SUPRIYA", dept: "CSE-3", room: "C505", cabin: "3" },
+                { sno: 18, empId: 7265, name: "Dr. R. VIJAYA KUMAR REDDY", dept: "CSE-3", room: "R605", cabin: "2" },
+                { sno: 19, empId: 7957, name: "PBVN Prasad", dept: "CSE-3", room: "C505", cabin: "6" },
+                { sno: 20, empId: 8028, name: "Mr. S. MAHESH NAIDU", dept: "CSE-3", room: "C521A1", cabin: "CABIN" },
+                { sno: 21, empId: 8069, name: "Dr. MUKKAPATI NAVEEN", dept: "CSE-3", room: "C321A", cabin: "16" },
+                { sno: 22, empId: 8241, name: "Ms. THOTA LAKSHMI DEEPIKA ROY", dept: "CSE-3", room: "M119", cabin: "2" },
+                { sno: 23, empId: 8547, name: "Mr. M. SUBBA RAO", dept: "CSE-3", room: "C405", cabin: "22" },
+                { sno: 24, empId: 8560, name: "Mr. N. RAMARAO", dept: "CSE-3", room: "C221A", cabin: "13" },
+                { sno: 25, empId: 8563, name: "Dr. PANGULURI PADMAVATHI", dept: "CSE-3", room: "C505", cabin: "18" },
+                { sno: 26, empId: 8708, name: "Ms. T JYOTHI", dept: "CSE-3", room: "C601", cabin: "5" },
+                { sno: 27, empId: 8901, name: "Mr. N MALLIKHARJUNA RAO", dept: "CSE-3", room: "C206", cabin: "19" },
+                { sno: 28, empId: 8902, name: "Dr. SAIYED FAIAYAZ WARIS", dept: "CSE-3", room: "C405", cabin: "17" },
+                { sno: 29, empId: 9009, name: "Ms. SRILAKSHMI RAMAYA SAKAMUDI", dept: "CSE-3", room: "C405", cabin: "16" },
+                { sno: 30, empId: 9154, name: "Ms. MANDE SPANDANA", dept: "CSE-3", room: "M119", cabin: "3" },
+                { sno: 31, empId: 9171, name: "Ms. THUMMALA PURNIMA", dept: "CSE-3", room: "C405", cabin: "23" },
+                { sno: 32, empId: 9174, name: "Ms. T. ASWINI DEVI", dept: "CSE-3", room: "L508", cabin: "3" },
+                { sno: 33, empId: 9177, name: "Mr. KARI VENKATA SUMANTH", dept: "CSE-3", room: "L508", cabin: "4" },
+                { sno: 34, empId: 9194, name: "Dr. LOBSANG DARGE", dept: "CSE-3", room: "C405", cabin: "15" },
+                { sno: 35, empId: 9196, name: "Ms. VADDURI MANEESHA", dept: "CSE-3", room: "L508", cabin: "5" },
+                { sno: 36, empId: 9213, name: "Dr. A. SUDHIR BABU", dept: "CSE-3", room: "M309", cabin: "B" },
+                { sno: 37, empId: 9218, name: "Dr. CH. KIRAN KUMAR", dept: "CSE-3", room: "L508", cabin: "6" },
+                { sno: 38, empId: 9247, name: "Ms. A. SASI HIMA BINDU", dept: "CSE-3", room: "L508", cabin: "7" },
+                { sno: 39, empId: 9278, name: "Dr. K. MALLIKARJUNAMALLU", dept: "CSE-3", room: "L508", cabin: "8" },
+                { sno: 40, empId: 9281, name: "Ms. CHERUKUPALLI PRABHAVATHI", dept: "CSE-3", room: "L508", cabin: "9" },
+                { sno: 41, empId: 9295, name: "Ms. Y. SAROJA", dept: "CSE-3", room: "L508", cabin: "10" },
+                { sno: 42, empId: 9303, name: "Dr. PRERNA MOHIT", dept: "CSE-3", room: "C405", cabin: "12" },
+                { sno: 43, empId: 9312, name: "Dr. P. V. VENKATESWARA RAO", dept: "CSE-3", room: "L508", cabin: "11" },
+                { sno: 44, empId: 9323, name: "Mr. SEELAM VISWESWARA RAO", dept: "CSE-3", room: "C505", cabin: "NA" },
+                { sno: 45, empId: 9324, name: "Dr. K. SARANYA", dept: "CSE-3", room: "M119", cabin: "4" },
+                { sno: 46, empId: 9327, name: "Mr. J. YATEESH", dept: "CSE-3", room: "C405", cabin: "2k" },
+                { sno: 47, empId: 9342, name: "Mr. SANDEEP KUMAR SHARMA", dept: "CSE-3", room: "C221A", cabin: "12" },
+                { sno: 48, empId: 9347, name: "Mr. MOSHE DAYAN SIRAPANGI", dept: "CSE-3", room: "L508", cabin: "12" },
+                { sno: 49, empId: 9366, name: "Dr. SUSMITHA UDDARAJU", dept: "CSE-3", room: "L508", cabin: "13" },
+                { sno: 50, empId: 9395, name: "Mrs. K. JYOTHSNA DEVI", dept: "CSE-3", room: "C405", cabin: "11" },
+                { sno: 51, empId: 9523, name: "Mr. R. VIJAY", dept: "CSE-3", room: "C321A", cabin: "13" },
+                { sno: 52, empId: 9601, name: "Dr. Raynukaazhakarsamy", dept: "CSE-3", room: "L508", cabin: "15" },
+                { sno: 53, empId: 9269, name: "Dr. SAZIYA TABBASUM", dept: "CSE-3", room: "C405", cabin: "14" },
+                { sno: 54, empId: 9270, name: "Mr. STALIN BABU JALLI", dept: "CSE-3", room: "C405", cabin: "13" }
+            ],
+            "CSE-4": [
+                { sno: 1, empId: 10, name: "DR. V. CHANDRA PRAKASH", dept: "CSE-4", room: "C521A4", cabin: "CABIN" },
+                { sno: 2, empId: 439, name: "DR. V. SRIKANTH", dept: "CSE-4", room: "C403", cabin: "CABIN" },
+                { sno: 3, empId: 827, name: "DR. Y. PRASANTH", dept: "CSE-4", room: "C514B", cabin: "CABIN" },
+                { sno: 4, empId: 878, name: "DR. G. DINESH KUMAR", dept: "CSE-4", room: "C515B", cabin: "CABIN" },
+                { sno: 5, empId: 1277, name: "DR. T. PAVAN KUMAR", dept: "CSE-4", room: "C603A", cabin: "CABIN" },
+                { sno: 6, empId: 1479, name: "DR. S. SRINIVASA RAO", dept: "CSE-4", room: "C015B", cabin: "CABIN" },
+                { sno: 7, empId: 1553, name: "DR. B. SEKHAR BABU", dept: "CSE-4", room: "C018", cabin: "CABIN" },
+                { sno: 8, empId: 1901, name: "Dr. RUTH RAMYA", dept: "CSE-4", room: "C115A", cabin: "CABIN" },
+                { sno: 9, empId: 1920, name: "DR. P. LAKSHMI PRASANNA", dept: "CSE-4", room: "C213", cabin: "CABIN" },
+                { sno: 10, empId: 1974, name: "Dr. K. RAVINDRANATH", dept: "CSE-4", room: "C116", cabin: "CABIN" },
+                { sno: 11, empId: 2192, name: "Dr. K. SUBRAHMANYAM", dept: "CSE-4", room: "C521A2", cabin: "CABIN" },
+                { sno: 12, empId: 2649, name: "DR. NAGA MALLESWARI", dept: "CSE-4", room: "C509A", cabin: "CABIN" },
+                { sno: 13, empId: 2919, name: "DR. M. S. R. PRASAD", dept: "CSE-4", room: "M116", cabin: "4" },
+                { sno: 14, empId: 2937, name: "DR. K. V. RAJU", dept: "CSE-4", room: "L402", cabin: "CABIN" },
+                { sno: 15, empId: 3346, name: "DR. P. V. R. D. PRASADA RAO", dept: "CSE-4", room: "C421A2", cabin: "1" },
+                { sno: 16, empId: 3880, name: "MR. V. VIJAY KUMAR", dept: "CSE-4", room: "C505", cabin: "1" },
+                { sno: 17, empId: 3895, name: "DR. G. SWAIN", dept: "CSE-4", room: "M309", cabin: "F" },
+                { sno: 18, empId: 4092, name: "DR. P. S. V. S. SRIDHAR", dept: "CSE-4", room: "C112", cabin: "CABIN" },
+                { sno: 19, empId: 4277, name: "DR. M. LAKSHMANA PHANEENDRA", dept: "CSE-4", room: "C603D", cabin: "CABIN" },
+                { sno: 20, empId: 4788, name: "DR. RAJU ANITHA", dept: "CSE-4", room: "C513", cabin: "CABIN" },
+                { sno: 21, empId: 4795, name: "DR. P. YELLAMMA", dept: "CSE-4", room: "C509A", cabin: "CABIN" },
+                { sno: 22, empId: 4868, name: "DR. K. ASHESH", dept: "CSE-4", room: "C603C", cabin: "CABIN" },
+                { sno: 23, empId: 5254, name: "Mrs. V. MOUNICA", dept: "CSE-4", room: "C509A", cabin: "CABIN" },
+                { sno: 24, empId: 5257, name: "DR. K. BHANU PRAKASH", dept: "CSE-4", room: "L605", cabin: "CABIN" },
+                { sno: 25, empId: 5849, name: "DR. A. K. VELMURUGAN", dept: "CSE-4", room: "M108", cabin: "1" },
+                { sno: 26, empId: 5956, name: "DR. P. M. ASHOK KUMAR", dept: "CSE-4", room: "C505", cabin: "10" },
+                { sno: 27, empId: 6126, name: "DR. P. VIDYA SAGAR", dept: "CSE-4", room: "C114A", cabin: "CABIN" },
+                { sno: 28, empId: 6199, name: "DR. VITHYA GANESAN", dept: "CSE-4", room: "C521A3", cabin: "CABIN" },
+                { sno: 29, empId: 6229, name: "DR. A. ABDUL RAHMAN", dept: "CSE-4", room: "M309", cabin: "D" },
+                { sno: 30, empId: 6295, name: "MRS. SMRITILEKHA DAS", dept: "CSE-4", room: "M119", cabin: "5" },
+                { sno: 31, empId: 6307, name: "DR. S. HRUSHKESAVA RAJU", dept: "CSE-4", room: "C603", cabin: "A2" },
+                { sno: 32, empId: 6332, name: "DR. N. M. JYOTHI", dept: "CSE-4", room: "M119", cabin: "6" },
+                { sno: 33, empId: 6442, name: "DR. P. ITHAYA RANI", dept: "CSE-4", room: "M104", cabin: "3" },
+                { sno: 34, empId: 6482, name: "DR. B. UMAMAHESWARA RAO", dept: "CSE-4", room: "M309", cabin: "J" },
+                { sno: 35, empId: 6641, name: "DR. K. NAGARJUNA", dept: "CSE-4", room: "C405", cabin: "10" },
+                { sno: 36, empId: 6869, name: "DR. BASANT SAH", dept: "CSE-4", room: "M109", cabin: "3" },
+                { sno: 37, empId: 6911, name: "DR. KRISHNAN THIRUPPATHI", dept: "CSE-4", room: "C405", cabin: "9" },
+                { sno: 38, empId: 7060, name: "MR. TUSHAR KANTI DE", dept: "CSE-4", room: "M119", cabin: "7" },
+                { sno: 39, empId: 7122, name: "DR. SAJJA TULASI KRISHNA", dept: "CSE-4", room: "C405", cabin: "8" },
+                { sno: 40, empId: 7175, name: "DR. VISWANATHAN RAMASAMY REDDY", dept: "CSE-4", room: "C521A3", cabin: "CABIN" },
+                { sno: 41, empId: 7264, name: "Mr. R. Nagendra Babu", dept: "CSE-4", room: "M309", cabin: "C" },
+                { sno: 42, empId: 7300, name: "DR. R. D. SATHIYA", dept: "CSE-4", room: "M309", cabin: "K" },
+                { sno: 43, empId: 7346, name: "MRS. SUNEETHA BANDEELA", dept: "CSE-4", room: "R102", cabin: "7" },
+                { sno: 44, empId: 7398, name: "DR. JAGADISH GURRALA", dept: "CSE-4", room: "C223", cabin: "19" },
+                { sno: 45, empId: 7511, name: "DR. DARAVIKRAM", dept: "CSE-4", room: "M309", cabin: "G" },
+                { sno: 46, empId: 7602, name: "MR. M. MARKANDEYULU", dept: "CSE-4", room: "C601", cabin: "13" },
+                { sno: 47, empId: 7864, name: "MR. PALADUGU VENKATESWARA RAO", dept: "CSE-4", room: "C421A2", cabin: "2" },
+                { sno: 48, empId: 7949, name: "DR. G. KRISHNA MOHAN", dept: "CSE-4", room: "M309", cabin: "C" },
+                { sno: 49, empId: 7989, name: "MR. SUKHAM ROMEN SINGH", dept: "CSE-4", room: "C405", cabin: "7" },
+                { sno: 50, empId: 8016, name: "MR. L. V. SAMBASIVARAO", dept: "CSE-4", room: "C603", cabin: "2" },
+                { sno: 51, empId: 8063, name: "DR. B. VEERAMALLU", dept: "CSE-4", room: "M309", cabin: "H" },
+                { sno: 52, empId: 8068, name: "DR. JAYAVARAPU KARTHIK", dept: "CSE-4", room: "C603D", cabin: "CABIN" },
+                { sno: 53, empId: 8085, name: "DR. R. MAHENDRAN", dept: "CSE-4", room: "M119", cabin: "8" },
+                { sno: 54, empId: 8094, name: "DR. G. V. SAM KUMAR", dept: "CSE-4", room: "M119", cabin: "9" },
+                { sno: 55, empId: 8105, name: "DR. G. RAJENDRA KUMAR", dept: "CSE-4", room: "M309", cabin: "A" },
+                { sno: 56, empId: 8106, name: "MR. D. KISHORE", dept: "CSE-4", room: "C603", cabin: "1" },
+                { sno: 57, empId: 8118, name: "DR. K. SELVAM", dept: "CSE-4", room: "R102", cabin: "18" },
+                { sno: 58, empId: 8121, name: "DR. DHARMAIAH DEVARAPALLI", dept: "CSE-4", room: "M309", cabin: "E" },
+                { sno: 59, empId: 8138, name: "MR. YENGALA AMARAIAH", dept: "CSE-4", room: "C601", cabin: "2" },
+                { sno: 60, empId: 8145, name: "MS. RAJAMAHENDRAVARAPU LAKSHMI DURGA", dept: "CSE-4", room: "C405", cabin: "6" },
+                { sno: 61, empId: 8215, name: "DR. B. L. N. PHANEENDRA KUMAR", dept: "CSE-4", room: "C603C", cabin: "CABIN" },
+                { sno: 62, empId: 8242, name: "MS. GUDAPATI SUNEETHA", dept: "CSE-4", room: "R102", cabin: "11" },
+                { sno: 63, empId: 8244, name: "MS. LAVANYA KONGALA", dept: "CSE-4", room: "C601", cabin: "7" },
+                { sno: 64, empId: 8245, name: "MR. REGULAGADDA RAMAKRISHNA", dept: "CSE-4", room: "M307", cabin: "1" },
+                { sno: 65, empId: 8247, name: "MRS. N. SRAVANTHI", dept: "CSE-4", room: "C505", cabin: "5" },
+                { sno: 66, empId: 8248, name: "MS. YAMPATI BHAGYALAKSHMI", dept: "CSE-4", room: "C601", cabin: "6" },
+                { sno: 67, empId: 8270, name: "MS. ARUNA KOLUKULAPALLI", dept: "CSE-4", room: "R102", cabin: "13" },
+                { sno: 68, empId: 8299, name: "MR. YALLAMATI PRAKASA RAO", dept: "CSE-4", room: "C603", cabin: "4" },
+                { sno: 69, empId: 8310, name: "MR. G. V. RAMANA REDDY", dept: "CSE-4", room: "C601", cabin: "14" },
+                { sno: 70, empId: 8317, name: "MR. TALATOTI RATNA KUMAR", dept: "CSE-4", room: "R102", cabin: "8" },
+                { sno: 71, empId: 8329, name: "MS. NALLURI BHARGAVI", dept: "CSE-4", room: "C405", cabin: "5" },
+                { sno: 72, empId: 8334, name: "MS. DONEPUDI ROHINI", dept: "CSE-4", room: "R102", cabin: "14" },
+                { sno: 73, empId: 8337, name: "DR. KALAKOTI GOWRISANKAR", dept: "CSE-4", room: "C601", cabin: "15" },
+                { sno: 74, empId: 8377, name: "DR. MD. SHAMSUL HAQUE ANSARI", dept: "CSE-4", room: "C405", cabin: "4" },
+                { sno: 75, empId: 8400, name: "MR. MALLAMPATI MAHESH", dept: "CSE-4", room: "C505", cabin: "18" },
+                { sno: 76, empId: 8409, name: "DR. CH. NAGAMANI", dept: "CSE-4", room: "M119", cabin: "CABIN" },
+                { sno: 77, empId: 8410, name: "MS. G. ANUSHA", dept: "CSE-4", room: "M119", cabin: "CABIN" },
+                { sno: 78, empId: 8412, name: "DR. MOHSIN FAYAZ", dept: "CSE-4", room: "M119", cabin: "10" },
+                { sno: 79, empId: 8434, name: "MR. LAKSHMANARAO BATTULA", dept: "CSE-4", room: "C603", cabin: "3" },
+                { sno: 80, empId: 8492, name: "MS. BANDLA NIROSHA", dept: "CSE-4", room: "C405", cabin: "3" },
+                { sno: 81, empId: 8508, name: "MRS. R. SATHVIKI", dept: "CSE-4", room: "R102", cabin: "10" },
+                { sno: 82, empId: 8553, name: "MR. VENKATA SUBRAMANYAM KALAVALA", dept: "CSE-4", room: "R102", cabin: "12" },
+                { sno: 83, empId: 8740, name: "MRS. SHAIK THASEEN TAJ", dept: "CSE-4", room: "R102", cabin: "17" },
+                { sno: 84, empId: 8762, name: "MR. K. GOPALA KRISHNA", dept: "CSE-4", room: "M307", cabin: "2" },
+                { sno: 85, empId: 8789, name: "MR. K. HARI", dept: "CSE-4", room: "M307", cabin: "3" },
+                { sno: 86, empId: 8795, name: "DR. B. SURESH", dept: "CSE-4", room: "C601", cabin: "8" },
+                { sno: 87, empId: 8822, name: "DR. R. SHALINI", dept: "CSE-4", room: "C603", cabin: "A1" },
+                { sno: 88, empId: 8852, name: "MS. T. SRIVALLI", dept: "CSE-4", room: "R102", cabin: "9" },
+                { sno: 89, empId: 8882, name: "DR. K. RAJASEKHARA RAO", dept: "CSE-4", room: "C201", cabin: "CABIN" },
+                { sno: 90, empId: 9053, name: "MRS. KOTTURU PRASUNA", dept: "CSE-4", room: "C221A", cabin: "14" },
+                { sno: 91, empId: 9071, name: "DR. NIRUPMA PATHAK", dept: "CSE-4", room: "C603", cabin: "5" },
+                { sno: 92, empId: 9083, name: "MS. V. ASHA LATHA", dept: "CSE-4", room: "C405", cabin: "2" },
+                { sno: 93, empId: 9102, name: "DR. S. SARAVANAN", dept: "CSE-4", room: "C505", cabin: "17" },
+                { sno: 94, empId: 9138, name: "GAVINI NAGA PAVANI", dept: "CSE-4", room: "C603", cabin: "6" },
+                { sno: 95, empId: 9500, name: "MR. A. SUDHAKAR", dept: "CSE-4", room: "M307", cabin: "4" },
+                { sno: 96, empId: 9511, name: "MRS. AKULA AMRUTAVALLI", dept: "CSE-4", room: "C405", cabin: "1" },
+                { sno: 97, empId: 9517, name: "MS. C. LALITHA MANASA", dept: "CSE-4", room: "C603", cabin: "7" },
+                { sno: 98, empId: 9519, name: "DR. SURESH BABU J", dept: "CSE-4", room: "C601", cabin: "12" },
+                { sno: 99, empId: 9527, name: "MRS. A. SWATHI", dept: "CSE-4", room: "C601", cabin: "1" },
+                { sno: 100, empId: 9538, name: "Mr. P. VIJAYA BHASKAR", dept: "CSE-4", room: "C601", cabin: "9" },
+                { sno: 101, empId: 9561, name: "Mr. KOYYA AVINASH", dept: "CSE-4", room: "C601", cabin: "3" },
+                { sno: 102, empId: 9570, name: "Mr. BHUKYA JABBER", dept: "CSE-4", room: "C601", cabin: "4" },
+                { sno: 103, empId: 9574, name: "Mr. GUMPULA ARAVIND", dept: "CSE-4", room: "C603", cabin: "8" },
+                { sno: 104, empId: 9620, name: "Mr. G. MOHANA RAO", dept: "CSE-4", room: "C601", cabin: "10" },
+                { sno: 105, empId: 9624, name: "MR. AJAY KUMAR", dept: "CSE-4", room: "C601", cabin: "11" },
+                { sno: 106, empId: 9626, name: "Mr. RAJA YASODHAR", dept: "CSE-4", room: "C603", cabin: "9" }
+            ],
+            "ELGE": [
+                { sno: 1, empId: 2104, name: "MR. D. KALYAN", dept: "ELGE", room: "R305", cabin: "8" },
+                { sno: 2, empId: 2657, name: "DR. KOGANTI SRIPATH ROY", dept: "ELGE", room: "C424", cabin: "CABIN" },
+                { sno: 3, empId: 3167, name: "DR. MANCHIRAJU KAMESWARA RAO", dept: "ELGE", room: "C114", cabin: "CABIN" },
+                { sno: 4, empId: 3726, name: "DR. PATHAN SALEEM AKRAM", dept: "ELGE", room: "R305", cabin: "CABIN" },
+                { sno: 5, empId: 3786, name: "DR. SURYA NARAYANA PADHI", dept: "ELGE", room: "R305", cabin: "CABIN" },
+                { sno: 6, empId: 3914, name: "DR. PORURI GOPI KRISHNA", dept: "ELGE", room: "R305", cabin: "13" },
+                { sno: 7, empId: 4051, name: "MR. SRUNGARAM RAVI TEJA", dept: "ELGE", room: "R305", cabin: "9" },
+                { sno: 8, empId: 4093, name: "DR. VENKATA NARESH MANDHALA", dept: "ELGE", room: "C302", cabin: "CABIN" },
+                { sno: 9, empId: 4108, name: "DR. GOGINENI KRISHNA CHAITANYA", dept: "ELGE", room: "R305", cabin: "2" },
+                { sno: 10, empId: 4278, name: "MR. RAMAIAH CHALLA", dept: "ELGE", room: "R305", cabin: "10" },
+                { sno: 11, empId: 4400, name: "CH. MOHAN KUMAR", dept: "ELGE", room: "R305", cabin: "11" },
+                { sno: 12, empId: 4402, name: "DR. YELLA VENKATA RAJESH", dept: "ELGE", room: "R305", cabin: "12" },
+                { sno: 13, empId: 4654, name: "MR. JONNALAGADDA SURYA KIRAN", dept: "ELGE", room: "R305", cabin: "14" },
+                { sno: 14, empId: 4719, name: "DR. YALAVARTHI USHA DEVI", dept: "ELGE", room: "R305", cabin: "CABIN" },
+                { sno: 15, empId: 5269, name: "DR. V. DEEPAK", dept: "ELGE", room: "R305", cabin: "CABIN" },
+                { sno: 16, empId: 5395, name: "DR. ASWIN KUMER S. V.", dept: "ELGE", room: "R305", cabin: "CABIN" },
+                { sno: 17, empId: 5406, name: "DR. S. ROOBAN", dept: "ELGE", room: "R402", cabin: "CABIN" },
+                { sno: 18, empId: 5448, name: "DR. DINESH KUMAR A", dept: "ELGE", room: "M108", cabin: "1" },
+                { sno: 19, empId: 5616, name: "DR. S. ARUN METHA", dept: "ELGE", room: "R305", cabin: "CABIN" },
+                { sno: 20, empId: 5730, name: "MR. KANAKALA V. RAVI TEJA", dept: "ELGE", room: "R305", cabin: "15" },
+                { sno: 21, empId: 5848, name: "DR. PADMANABAN K", dept: "ELGE", room: "M108", cabin: "2" },
+                { sno: 22, empId: 6274, name: "DR. GANGA RAMA KOTESWARA RAO", dept: "ELGE", room: "R502", cabin: "CABIN" },
+                { sno: 23, empId: 6288, name: "MS. PUPPALA RAMYA", dept: "ELGE", room: "R305", cabin: "16" },
+                { sno: 24, empId: 6298, name: "MR. BALAJEE R. M.", dept: "ELGE", room: "R305", cabin: "17" },
+                { sno: 25, empId: 6306, name: "DR. SADAM KAVITHA", dept: "ELGE", room: "R305", cabin: "3" },
+                { sno: 26, empId: 6655, name: "DR. SUNEETHA BULLA", dept: "ELGE", room: "R305", cabin: "4" },
+                { sno: 27, empId: 6684, name: "DR. S. SRITHAR", dept: "ELGE", room: "R305", cabin: "5" },
+                { sno: 28, empId: 6921, name: "Ms. ANJANA DEVI AKURATHI", dept: "ELGE", room: "R305", cabin: "18" },
+                { sno: 29, empId: 6943, name: "Mr. BHAVANAM VENKATA SURESH REDDY", dept: "ELGE", room: "R305", cabin: "19" },
+                { sno: 30, empId: 7155, name: "Dr. N. B. ARUNE KUMAR", dept: "ELGE", room: "R305", cabin: "20" },
+                { sno: 31, empId: 7376, name: "Dr. V. L. MANGESH", dept: "ELGE", room: "R305", cabin: "CABIN" },
+                { sno: 32, empId: 8004, name: "Mr. BAKKALA SANTHA KUMAR", dept: "ELGE", room: "R305", cabin: "CABIN" },
+                { sno: 33, empId: 8135, name: "Dr. SURYA KIRAN CHEBROLU", dept: "ELGE", room: "R305", cabin: "6" },
+                { sno: 34, empId: 8510, name: "Dr. GANTA JACOB VICTOR", dept: "ELGE", room: "R305", cabin: "7" }
+            ],
+            "IRD": [
+                { sno: 1, empId: 1737, name: "DR. B. T. P. MADHAV", dept: "IRD", room: "L711", cabin: "CABIN" },
+                { sno: 2, empId: 1742, name: "Dr. DEVULAPALLI V. A. RAMA SASTRY", dept: "IRD", room: "M005", cabin: "CABIN" },
+                { sno: 3, empId: 2994, name: "DR. CHAKKA RAGHAVA PRASAD", dept: "IRD", room: "L409", cabin: "CABIN" },
+                { sno: 4, empId: 3068, name: "DR. BOGGARAPU NAGESWARA RAO", dept: "IRD", room: "M112", cabin: "1" },
+                { sno: 5, empId: 3155, name: "DR. GURRAMPATI VENKATA RAMANA REDDY", dept: "IRD", room: "F106A", cabin: "CABIN" },
+                { sno: 6, empId: 3621, name: "DR. POKKUNURI PARDHA SARADHI", dept: "IRD", room: "R102", cabin: "CABIN" },
+                { sno: 7, empId: 4452, name: "DR. KOLLURU VENKATA RATNAM", dept: "IRD", room: "R202", cabin: "1" },
+                { sno: 8, empId: 4914, name: "DR. SHAIK SAGAR IMAMBI", dept: "IRD", room: "C221A4", cabin: "CABIN" },
+                { sno: 9, empId: 5171, name: "DR. G. MURALI", dept: "IRD", room: "M105", cabin: "1" },
+                { sno: 10, empId: 5261, name: "DR. ENIREDDY VAMSIDHAR", dept: "IRD", room: "C104", cabin: "CABIN" },
+                { sno: 11, empId: 5715, name: "Dr. S. SHANMUGAN", dept: "IRD", room: "L601", cabin: "CABIN" },
+                { sno: 12, empId: 5927, name: "DR. ARAVIND KILARU", dept: "IRD", room: "R305", cabin: "CABIN" },
+                { sno: 13, empId: 6361, name: "DR. SURYAKANTH V. GANGASHETTY", dept: "IRD", room: "C014A", cabin: "CABIN" },
+                { sno: 14, empId: 6415, name: "Dr. Nilu Singh", dept: "IRD", room: "L605", cabin: "CABIN" },
+                { sno: 15, empId: 6567, name: "Dr. GOVIND DIVAKARAN", dept: "IRD", room: "C212", cabin: "CABIN" },
+                { sno: 16, empId: 6606, name: "DR. MANOHARMAYUM DOLPRIYA DEVI", dept: "IRD", room: "L606", cabin: "CABIN" },
+                { sno: 17, empId: 6727, name: "DR. AKHILESH KUMAR DUBEY", dept: "IRD", room: "C212", cabin: "CABIN" },
+                { sno: 18, empId: 7006, name: "Dr. SAMUDRAVIJAYA K", dept: "IRD", room: "C221A1", cabin: "CABIN" },
+                { sno: 19, empId: 7501, name: "Dr. VIVEKANANTHAN VENKATESWARAN", dept: "IRD", room: "C612", cabin: "CABIN" },
+                { sno: 20, empId: 7637, name: "Dr. MONOJ SUTRADHAR", dept: "IRD", room: "L606", cabin: "CABIN" },
+                { sno: 21, empId: 8099, name: "Dr. V. Viswanath Shenoi", dept: "IRD", room: "L605", cabin: "CABIN" },
+                { sno: 22, empId: 9365, name: "Mr. T. T. RAJESWAR RAO", dept: "IRD", room: "L606", cabin: "13" },
+                { sno: 23, empId: 9367, name: "Mr. VENKATASAICHANDRAKANTH", dept: "IRD", room: "L606", cabin: "14" }
+            ],
+            "MDIE": [
+                { sno: 1, empId: 2038, name: "DR. GRANDE SURESH KUMAR", dept: "MDIE", room: "L609", cabin: "5" },
+                { sno: 2, empId: 2126, name: "DR. KOMARAGIRI RAGHAVA RAO", dept: "MDIE", room: "L412", cabin: "CABIN" },
+                { sno: 3, empId: 2272, name: "Dr. K. Narasimha Raju", dept: "MDIE", room: "L610", cabin: "CABIN" },
+                { sno: 4, empId: 4568, name: "DR. SIREESHA KONERU", dept: "MDIE", room: "L609", cabin: "15" },
+                { sno: 5, empId: 4903, name: "DR. SANJEET KUMAR", dept: "MDIE", room: "L609", cabin: "10" },
+                { sno: 6, empId: 5747, name: "DR. BURRA VENKATA LAXMI SIVA PRASAD", dept: "MDIE", room: "L609", cabin: "11" },
+                { sno: 7, empId: 5757, name: "MR. NANDETI MAHAVEER SINGH", dept: "MDIE", room: "L609", cabin: "9" },
+                { sno: 8, empId: 6285, name: "DR. SHANKAR RAJENDRAN", dept: "MDIE", room: "L609", cabin: "16" },
+                { sno: 9, empId: 6296, name: "Dr. Ashwin Raut", dept: "MDIE", room: "L609", cabin: "3" },
+                { sno: 10, empId: 6446, name: "DR. RATNA KANTH NELAPATI", dept: "MDIE", room: "L609", cabin: "13" },
+                { sno: 11, empId: 7894, name: "Mr. LAKSHMINARAYANA KODAVALI", dept: "MDIE", room: "L609", cabin: "7" },
+                { sno: 12, empId: 8301, name: "Dr. K. VENKATA GURUNATHAM NAIDU", dept: "MDIE", room: "L609", cabin: "12" },
+                { sno: 13, empId: 8427, name: "Mr. T. NAGARAJU YADAV", dept: "MDIE", room: "L609", cabin: "6" },
+                { sno: 14, empId: 8438, name: "Mr. T. SELVAMUTHUKUMAR", dept: "MDIE", room: "L609", cabin: "8" }
+            ],
+        };
+
+        const hodData = [
+            { department: "Electronics and Communication Engineering", alias: ["ECE"], name: "Dr.I.Govardhani", cabin: "R-403" },
+            { department: "Computer Science Engineering - 1", alias: ["CSE1"], name: "Dr. Amarendra", cabin: "C316A" },
+            { department: "Computer Science Engineering - 2", alias: ["CSE2"], name: "Dr. B. Tirapathi Reddy", cabin: "C203" },
+            { department: "Computer Science Engineering - 3", alias: ["CSE3"], name: "Dr. A. Senthil", cabin: "C503" },
+            { department: "Computer Science & Information Technology", alias: ["CSIT"], name: "Dr. A. Praveen Krishna", cabin: "R202 CORNER" },
+            { department: "Computer Science Engineering - 4", alias: ["aids"], name: "Dr. Prabhakar", cabin: "R4 FLOOR" },
+            { department: "Artitificial Intelligence and Data Science", alias: ["CSE-4"], name: "Dr. T. Pavan Kumar", cabin: "C603A" },
+            { department: "Experiential Learning & Global Engagement", alias: ["ELGE", "HTE"], name: "Dr. ASHWIN Kumar", cabin: "R4 FLOOR" },
+            { department: "Interdisciplinary Research", alias: ["IRD", "HTR"], name: "Dr.VISWANATHAN Shenoi", cabin: "L605" },
+            { department: "Multidisciplinary Engineering", alias: ["MDIE", "HTI"], name: "Dr. Narasimha Raju", cabin: "L412" }
+        ];
+
+        /* [APP LOGIC] */
+        class App {
+            constructor() {
+                this.state = {
+                    darkMode: localStorage.getItem('darkMode') === 'true',
+                    currentView: 'view-hod',
+                    selectedDept: '',
+                    recentHODs: JSON.parse(localStorage.getItem('recentHODs')) || [],
+                };
+                
+                this.cacheDOM();
+                this.bindEvents();
+                this.render();
+            }
+
+            cacheDOM() {
+                this.dom = {
+                    body: document.body,
+                    themeToggle: document.getElementById('themeToggle'),
+                    navItems: document.querySelectorAll('.nav-item'),
+                    views: {
+                        'view-hod': document.getElementById('view-hod'),
+                        'view-faculty': document.getElementById('view-faculty')
+                    },
+                    hodInput: document.getElementById('hodSearchInput'),
+                    hodResults: document.getElementById('hodResults'),
+                    hodChips: document.getElementById('hodChips'),
+                    deptChips: document.getElementById('deptChips'),
+                    facultyInput: document.getElementById('facultySearchInput'),
+                    facultyInputContainer: document.getElementById('facultyInputContainer'),
+                    facultyResults: document.getElementById('facultyResults'),
+                };
+            }
+
+            bindEvents() {
+                // Theme Toggle
+                this.dom.themeToggle.addEventListener('click', () => this.toggleTheme());
+
+                // Navigation
+                this.dom.navItems.forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        const target = e.currentTarget.dataset.target;
+                        this.switchView(target);
+                    });
+                });
+
+                // HOD Search
+                this.dom.hodInput.addEventListener('input', (e) => this.searchHOD(e.target.value));
+
+                // Department Selection
+                this.setupDeptChips();
+
+                // Faculty Search
+                this.dom.facultyInput.addEventListener('input', (e) => this.searchFaculty(e.target.value));
+            }
+
+            render() {
+                // Apply Theme
+                if (this.state.darkMode) document.body.classList.add('dark-theme');
+                this.updateThemeIcon();
+
+                // Render Recent HODs
+                this.renderRecentHODs();
+            }
+
+            toggleTheme() {
+                this.state.darkMode = !this.state.darkMode;
+                localStorage.setItem('darkMode', this.state.darkMode);
+                document.body.classList.toggle('dark-theme');
+                this.updateThemeIcon();
+            }
+
+            updateThemeIcon() {
+                const icon = this.dom.themeToggle.querySelector('span');
+                icon.textContent = this.state.darkMode ? 'light_mode' : 'dark_mode';
+            }
+
+            switchView(viewId) {
+                // Update State
+                this.state.currentView = viewId;
+
+                // Update Nav
+                this.dom.navItems.forEach(item => {
+                    item.classList.toggle('active', item.dataset.target === viewId);
+                });
+
+                // Update View Visibility (Simple toggle for now)
+                Object.entries(this.dom.views).forEach(([id, element]) => {
+                    if (id === viewId) {
+                        element.classList.remove('hidden');
+                        element.classList.add('fade-in');
+                    } else {
+                        element.classList.add('hidden');
+                        element.classList.remove('fade-in');
+                    }
+                });
+            }
+
+            /* --- HOD LOGIC --- */
+            searchHOD(query) {
+                const container = this.dom.hodResults;
+                const chipsContainer = document.getElementById('recentHodSection');
+                
+                if (!query) {
+                    container.innerHTML = '';
+                    if(chipsContainer) chipsContainer.style.display = 'block';
+                    return;
+                }
+                
+                if(chipsContainer) chipsContainer.style.display = 'none';
+
+                const term = query.toLowerCase();
+                const results = hodData.filter(hod => {
+                    return hod.name.toLowerCase().includes(term) || 
+                           hod.department.toLowerCase().includes(term) ||
+                           (hod.alias && hod.alias.some(a => a.toLowerCase().includes(term)));
+                });
+
+                this.renderHODResults(results);
+            }
+
+            renderHODResults(results) {
+                const container = this.dom.hodResults;
+                container.innerHTML = '';
+
+                if (results.length === 0) {
+                    container.innerHTML = '<div class="no-results">No HOD found.</div>';
+                    return;
+                }
+
+                results.forEach(hod => {
+                    const card = document.createElement('div');
+                    card.className = 'md-card result-card fade-in';
+                    card.innerHTML = `
+                        <div class="result-head">
+                            <div class="result-name">${hod.name}</div>
+                            <div class="result-badge">HOD</div>
+                        </div>
+                        <div class="result-body">
+                             <div>
+                                <div class="result-item-label">Department</div>
+                                <div class="result-item-val">${hod.department}</div>
+                             </div>
+                             <div style="text-align: right;">
+                                <div class="result-item-label">Cabin</div>
+                                <div class="result-item-val highlight">${hod.cabin || "N/A"}</div>
+                             </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+
+            addToRecentHOD(name) {
+                // Implementation for adding to recent searches
+            }
+            
+            renderRecentHODs() {
+                // Implementation for rendering chips
+                // Placeholder
+                this.dom.hodChips.innerHTML = `
+                    <div class="chip" onclick="document.getElementById('hodSearchInput').value='CSE'; document.getElementById('hodSearchInput').dispatchEvent(new Event('input'))">CSE</div>
+                    <div class="chip" onclick="document.getElementById('hodSearchInput').value='ECE'; document.getElementById('hodSearchInput').dispatchEvent(new Event('input'))">ECE</div>
+                `;
+            }
+
+            /* --- FACULTY LOGIC --- */
+            setupDeptChips() {
+                const depts = Object.keys(facultyData);
+                const container = this.dom.deptChips;
+                container.innerHTML = ''; // Clear placeholder
+
+                depts.forEach(dept => {
+                    const chip = document.createElement('div');
+                    chip.className = 'chip';
+                    chip.textContent = dept;
+                    chip.addEventListener('click', () => this.selectDept(dept, chip));
+                    container.appendChild(chip);
+                });
+            }
+
+            selectDept(dept, chipElement) {
+                this.state.selectedDept = dept;
+                
+                // Update Chips UI
+                const chips = this.dom.deptChips.querySelectorAll('.chip');
+                chips.forEach(c => c.classList.remove('active'));
+                chipElement.classList.add('active');
+
+                // Enable Input
+                this.dom.facultyInput.disabled = false;
+                this.dom.facultyInputContainer.style.opacity = '1';
+                this.dom.facultyInput.placeholder = `Search ${dept} faculty...`;
+                this.dom.facultyInput.focus();
+                
+                // Clear previous results
+                this.dom.facultyInput.value = '';
+                this.dom.facultyResults.innerHTML = '';
+            }
+
+            searchFaculty(query) {
+                if (!this.state.selectedDept || !query) {
+                    this.dom.facultyResults.innerHTML = '';
+                    return;
+                }
+
+                const term = query.toLowerCase();
+                const deptData = facultyData[this.state.selectedDept] || [];
+                
+                // Simple fuzzy-ish search
+                const results = deptData.filter(f => f.name.toLowerCase().includes(term));
+                
+                this.renderFacultyResults(results);
+            }
+
+            renderFacultyResults(results) {
+                const container = this.dom.facultyResults;
+                container.innerHTML = '';
+
+                if (results.length === 0) {
+                    container.innerHTML = '<div class="no-results">No faculty found.</div>';
+                    return;
+                }
+
+                // Limit result rendering for performance
+                const displayResults = results.slice(0, 50);
+
+                displayResults.forEach(person => {
+                    const card = document.createElement('div');
+                    card.className = 'md-card result-card fade-in';
+                    card.innerHTML = `
+                        <div class="result-head">
+                            <div class="result-name">${person.name}</div>
+                            <div class="result-badge">FACULTY</div>
+                        </div>
+                        <div class="result-body">
+                             <div>
+                                <div class="result-item-label">Room / EmpID</div>
+                                <div class="result-item-val">${person.room || "N/A"} <span style="opacity:0.5; font-size: 11px;">(${person.empId})</span></div>
+                             </div>
+                             <div style="text-align: right;">
+                                <div class="result-item-label">Cabin</div>
+                                <div class="result-item-val highlight">${person.cabin || "N/A"}</div>
+                             </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+                
+                if (results.length > 50) {
+                    const more = document.createElement('div');
+                    more.className = 'no-results';
+                    more.textContent = `...and ${results.length - 50} more. Refine search.`;
+                    container.appendChild(more);
+                }
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+             // Removing start delay intentionally for speed
+             new App();
+        });
+    </script>
+</body>
+</html>
